@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#521722">
+<title>Anna & Maxi · 02.07.2027</title>
+<meta name="description" content="A day to remember, a night to celebrate. Einladung zur Standesamt-Afterparty von Anna & Maxi am 02.07.2027 im LIKKA, Landsberg am Lech.">
+<!-- Link preview (WhatsApp, iMessage …). After hosting, make og:image an absolute URL, e.g. https://your-domain/media/kiss.jpg -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anna & Maxi · 02.07.2027">
+<meta property="og:description" content="A day to remember, a night to celebrate. Ihr seid herzlich eingeladen.">
+<meta property="og:image" content="https://tizianfendt.github.io/anna-maxi/media/kiss.jpg">
+<meta property="og:url" content="https://tizianfendt.github.io/anna-maxi/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wine: #521722;
+    --wine-deep: #40101a;
+    --wine-soft: #63202d;
+    --cream: #f6ece2;
+    --cream-soft: rgba(246,236,226,.72);
+    --cream-faint: rgba(246,236,226,.38);
+    --blush: #e7b7b2;
+    --gold-1: #f3d9a8; --gold-2: #c79a5b; --gold-3: #8e6532;
+    --paper: #f1e8de;
+    --paper-2: #e9ddd0;
+    --script: "Pinyon Script", "Snell Roundhand", cursive;
+    --serif: "Cormorant Garamond", Georgia, serif;
+    --hand: "Caveat", "Bradley Hand", cursive;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    background: var(--wine); color: var(--cream); font-family: var(--serif); font-size: 19px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased; overflow-x: hidden;
+  }
+  body.locked { overflow: hidden; height: 100dvh; }
+  button, input, textarea { font: inherit; color: inherit; }
+  img { display: block; max-width: 100%; }
+  [hidden] { display: none !important; }
+  .caps { font-family: var(--serif); font-weight: 500; font-size: 13px; letter-spacing: .32em; text-transform: uppercase; }
+  .script { font-family: var(--script); font-weight: 400; line-height: 1; }
+
+  /* subtle velvet texture on the wine page */
+  .velvet::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5; mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  }
+
+  /* =================== ENVELOPE (WebGL) =================== */
+  .stage {
+    position: fixed; inset: 0; z-index: 100; overflow: hidden; cursor: pointer; outline: none;
+    background: radial-gradient(ellipse 85% 65% at 50% 42%, #f3ece3 0%, #e6dbcd 60%, #cdbca8 100%);
+    transition: opacity 1s ease, visibility 1s;
+  }
+  .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .7s ease; }
+  .stage.ready canvas { opacity: 1; }
+  .stage::after { /* vignette */
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 120% 90% at 50% 45%, transparent 55%, rgba(60,40,25,.28) 100%);
+  }
+  .stage-fallback { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--wine); transition: opacity .6s; }
+  .stage-fallback .script { font-size: 56px; }
+  /* preloader names: one soft bloom from the middle of the word outward; each letter opens from its own
+     centre with feathered edges and long overlaps, so it reads as a single movement */
+  .stage-fallback .script { white-space: pre; }
+  .stage-fallback .ch { display: inline-block; padding: 0 .2em; margin: 0 -.2em; }
+  @media (prefers-reduced-motion: no-preference) {
+    .stage-fallback .ch {
+      -webkit-mask: linear-gradient(90deg, transparent 0, #000 38%, #000 62%, transparent 100%) 50% 50% / 0% 100% no-repeat;
+              mask: linear-gradient(90deg, transparent 0, #000 38%, #000 62%, transparent 100%) 50% 50% / 0% 100% no-repeat;
+      opacity: 0; filter: blur(2px);
+      animation: chIn 1.5s cubic-bezier(.45,0,.2,1) calc(.3s + var(--d) * 60ms) forwards;
+    }
+    .stage.pre-out .stage-fallback .ch {
+      -webkit-mask-size: 400% 100%; mask-size: 400% 100%; opacity: 1; filter: blur(0);
+      animation: chOut .8s cubic-bezier(.6,0,.6,1) calc((5 - var(--d)) * 40ms) forwards;
+    }
+  }
+  @keyframes chIn  { to { -webkit-mask-size: 400% 100%; mask-size: 400% 100%; opacity: 1; filter: blur(0); } }
+  @keyframes chOut { to { -webkit-mask-size: 0% 100%; mask-size: 0% 100%; opacity: 0; filter: blur(2px); } }
+  .stage-fallback { z-index: 1; pointer-events: none; }
+  .stage.ready .stage-fallback { opacity: 0; }
+  .stage:not(.ready) .stage-foot { opacity: 0; }
+  .stage.ready:not(.open) .stage-foot { transition: opacity .8s ease 1.4s; }
+  .stage .veil { position: absolute; inset: 0; background: var(--wine); opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+  .stage.veil-on .veil { opacity: 1; }
+  .stage.veil-on::after { opacity: 0; transition: opacity .45s; }
+  .stage.fade { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility .6s; }
+  .stage.gone { display: none; }
+  .stage-foot { position: absolute; left: 0; right: 0; bottom: calc(5dvh + env(safe-area-inset-bottom)); z-index: 2; text-align: center; transition: opacity .5s; pointer-events: none; }
+  .stage-foot .hint { font-style: italic; font-size: 17px; color: #6f5646; text-shadow: 0 1px 0 rgba(255,255,255,.5); animation: breathe 2.6s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: .4; } }
+  .stage.open .stage-foot { opacity: 0; }
+  .stage:focus-visible .stage-foot .hint { text-decoration: underline; }
+  .paper-tex {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .27 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  }
+
+  /* floating RSVP button */
+  .pill.fab {
+    position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 50; transform: translate(-50%, calc(100% + 60px + env(safe-area-inset-bottom))); opacity: 0; pointer-events: none;
+    white-space: nowrap; box-shadow: 0 10px 30px -8px rgba(0,0,0,.6); transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .45s ease, background .3s, color .3s, border-color .3s;
+  }
+  .pill.fab.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+  .cal { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
+
+  /* =================== PAGE =================== */
+  main { position: relative; z-index: 1; opacity: 0; transition: opacity 1s ease; }
+  main.show { opacity: 1; }
+  .col { max-width: 520px; margin: 0 auto; padding: 0 24px; text-align: center; position: relative; }
+  section { position: relative; padding: 76px 0; }
+  .divider { width: 54px; height: 1px; background: var(--blush); opacity: .7; margin: 22px auto; }
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1.1s cubic-bezier(.2,.7,.2,1), transform 1.1s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .d1 { transition-delay: .12s; } .d2 { transition-delay: .24s; } .d3 { transition-delay: .36s; }
+
+  /* hero */
+  .hero { min-height: 100dvh; padding: calc(56px + env(safe-area-inset-top)) 0 70px; display: flex; flex-direction: column; justify-content: center; }
+  .hero .caps { color: var(--cream-soft); line-height: 1.9; }
+  .hero h1 { font-size: clamp(64px, 19vw, 104px); margin: 18px 0 30px; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
+  .hero h1 .amp { font-size: .55em; margin: 0 .08em; color: var(--blush); }
+  .strip-wrap { position: relative; width: min(74%, 300px); margin: 0 auto; }
+  .slot {
+    position: relative; z-index: 2; height: 18px; margin: 0 -14%; border-radius: 10px;
+    background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 45%, var(--gold-3) 100%);
+    box-shadow: 0 4px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .slot::after { content: ""; position: absolute; left: 7%; right: 7%; top: 7px; height: 3px; border-radius: 4px; background: #3a1a10; box-shadow: inset 0 1px 2px rgba(0,0,0,.8); }
+  .strip-mask { position: relative; z-index: 3; overflow: hidden; margin-top: -9px; padding: 0 12px 26px; }
+  .strip-mask::before { /* lip shadow: paper emerges from inside the slot */
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10px; z-index: 2; pointer-events: none;
+    background: linear-gradient(rgba(30,8,4,.55), rgba(30,8,4,0));
+  }
+  .strip {
+    background: #fbf8f3; padding: 10px 10px 0; box-shadow: 0 14px 30px -8px rgba(0,0,0,.5);
+    transform: translateY(-102%); transform-origin: 50% 0;
+    transition: transform 2.6s cubic-bezier(.25,.75,.2,1) .2s;
+  }
+  .strip.out { transform: translateY(0) rotate(1.6deg); }
+  .strip img { width: 100%; aspect-ratio: 4/3.4; object-fit: cover; margin-bottom: 8px; filter: saturate(.92) contrast(1.02); }
+  .strip .date { font-family: var(--hand); color: #5a4a44; font-size: 22px; padding: 2px 0 10px; text-align: center; }
+  .scroll-cue { margin-top: 36px; color: var(--cream-faint); }
+  .scroll-cue span { display: block; width: 1px; height: 40px; margin: 10px auto 0; background: linear-gradient(var(--cream-faint), transparent); animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
+  @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+
+  /* invitation text */
+  .lede { font-style: italic; font-size: 22px; line-height: 1.5; margin: 0 0 18px; color: var(--cream); }
+  .lede.soft { color: var(--cream-soft); }
+  .lede strong { font-style: normal; font-weight: 500; letter-spacing: .02em; }
+
+  /* date + timeline */
+  .bigdate { font-size: clamp(34px, 10vw, 50px); font-weight: 400; letter-spacing: .28em; margin: 14px 0 4px; padding-left: .28em; }
+  .weekday { color: var(--cream-soft); font-style: italic; }
+  .timeline { margin-top: 46px; }
+  .t-item .time { font-size: 44px; font-weight: 400; line-height: 1; font-variant-numeric: lining-nums; }
+  .t-item .caps { display: block; margin: 12px 0 6px; }
+  .t-item p { font-style: italic; margin: 0; color: var(--cream-soft); }
+  .t-line { width: 1px; height: 64px; margin: 26px auto; background: linear-gradient(transparent, var(--blush), transparent); }
+
+  /* countdown */
+  .countdown-title { font-size: 66px; margin: 0; }
+  .count { display: flex; justify-content: center; align-items: flex-start; gap: 6px; margin-top: 30px; }
+  .count div { min-width: 64px; }
+  .count b { display: block; font-weight: 400; font-size: clamp(38px, 11vw, 50px); line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
+  .count span { font-size: 10px; letter-spacing: .26em; text-transform: uppercase; color: var(--cream-soft); }
+  .count i { font-style: normal; font-size: 34px; line-height: 1.1; opacity: .5; }
+
+  /* venue */
+  .venue-name { font-size: clamp(46px, 14vw, 68px); letter-spacing: .26em; font-weight: 400; margin: 10px 0 0; padding-left: .26em; line-height: 1.1; }
+  .venue-city { font-family: var(--script); font-size: 40px; margin: 4px 0 26px; color: var(--blush); }
+  .pill {
+    display: inline-block; border: 1px solid var(--cream-faint); border-radius: 999px; padding: 11px 26px;
+    color: var(--cream); text-decoration: none; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; font-weight: 500;
+    transition: background .3s, color .3s, border-color .3s; background: none; cursor: pointer;
+  }
+  .pill:hover { background: var(--cream); color: var(--wine); border-color: var(--cream); }
+  .pill.solid { background: var(--blush); border-color: var(--blush); color: var(--wine-deep); }
+  .pill.solid:hover { background: var(--cream); border-color: var(--cream); }
+
+  /* polaroids */
+  .polas { position: relative; height: 420px; max-width: 420px; margin: 0 auto; }
+  .pola { position: absolute; width: 56%; background: #fbf8f3; padding: 9px 9px 34px; box-shadow: 0 18px 30px -12px rgba(0,0,0,.55); }
+  .pola img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .pola figcaption { position: absolute; left: 0; right: 0; bottom: 6px; font-family: var(--hand); font-size: 19px; color: #5a4a44; }
+  .pola:nth-child(1) { left: 0; top: 30px; transform: rotate(-7deg); }
+  .pola:nth-child(2) { right: 0; top: 0; transform: rotate(5deg); }
+  .pola:nth-child(3) { left: 22%; top: 170px; transform: rotate(-1.5deg); }
+  .pola.reveal { opacity: 0; translate: 0 30px; transition: opacity 1s ease, translate 1.2s cubic-bezier(.2,.7,.2,1); }
+  .pola.reveal.in { opacity: 1; translate: 0 0; }
+
+  /* info cards */
+  .info .script { font-size: 58px; margin: 6px 0 14px; color: var(--cream); }
+  .info p { margin: 0 auto 6px; color: var(--cream-soft); max-width: 400px; }
+  .hotel { font-size: 27px; margin: 8px 0 2px; }
+  .hotel-city { font-style: italic; color: var(--cream-soft); margin-bottom: 14px; }
+
+  /* =================== RSVP =================== */
+  .rsvp .script { font-size: 60px; margin: 8px 0 8px; }
+  .rsvp .deadline { color: var(--cream-soft); font-style: italic; margin: 0 0 30px; }
+  .rsvp-card {
+    text-align: left; border: 1px solid rgba(231,183,178,.35); border-radius: 4px; padding: 30px 24px 26px;
+    background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+    box-shadow: 0 30px 60px -40px rgba(0,0,0,.6);
+  }
+  @media (max-width: 380px) { .rsvp-card { padding: 24px 16px 22px; } }
+  .dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 26px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--cream-faint); transition: background .3s, transform .3s; }
+  .dots i.on { background: var(--blush); transform: scale(1.3); }
+  .dots i.skip { opacity: .25; }
+  .step { display: none; }
+  .step.active { display: block; animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .field { display: block; margin-bottom: 26px; }
+  .field > .caps { display: block; font-size: 11px; color: var(--cream-soft); margin-bottom: 4px; }
+  .field .opt { text-transform: none; letter-spacing: 0; font-style: italic; color: var(--cream-faint); font-size: 13px; }
+  .line {
+    width: 100%; border: 0; border-bottom: 1px solid var(--cream-faint); background: transparent; outline: none;
+    padding: 6px 0 8px; font-size: 23px; transition: border-color .3s; border-radius: 0;
+  }
+  .line::placeholder { color: var(--cream-faint); font-style: italic; }
+  .line:focus { border-bottom-color: var(--blush); }
+  textarea.line { resize: vertical; min-height: 96px; font-size: 20px; line-height: 1.45; }
+  .invalid { border-bottom-color: #ff9d8f !important; }
+  .q { text-align: center; font-style: italic; color: var(--cream-soft); margin: 0 0 12px; }
+  .choices { display: grid; gap: 10px; margin-bottom: 22px; }
+  .choice {
+    display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; cursor: pointer;
+    background: transparent; border: 1px solid var(--cream-faint); border-radius: 999px; padding: 13px 20px;
+    transition: background .3s, border-color .3s, color .3s;
+  }
+  .choice .ring { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1px solid currentColor; position: relative; }
+  .choice .ring::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: currentColor; transform: scale(0); transition: transform .3s cubic-bezier(.3,1.6,.5,1); }
+  .choice strong { font-weight: 500; font-size: 20px; line-height: 1.2; }
+  .choice small { display: block; font-style: italic; font-size: 14px; color: var(--cream-soft); }
+  .choice:hover { border-color: var(--blush); }
+  .choice[aria-pressed="true"] { background: var(--cream); color: var(--wine); border-color: var(--cream); }
+  .choice[aria-pressed="true"] small { color: var(--wine-soft); }
+  .choice[aria-pressed="true"] .ring::after { transform: scale(1); }
+  .choice:focus-visible { outline: 1px dashed var(--blush); outline-offset: 3px; }
+  .guest { padding: 4px 0 18px; }
+  .guest + .guest { border-top: 1px solid rgba(246,236,226,.14); padding-top: 18px; }
+  .guest-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .guest-head .who { font-family: var(--script); font-size: 36px; line-height: 1.1; }
+  .guest-head .caps { font-size: 11px; color: var(--cream-soft); }
+  .guest .line { margin-bottom: 12px; font-size: 20px; }
+  .meals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .meals .choice { justify-content: center; padding: 10px 4px; gap: 0; }
+  .meals .choice strong { font-size: 16px; }
+  @media (max-width: 360px) { .meals .choice strong { font-size: 14px; } }
+  .meals .choice .ring { display: none; }
+  .link { background: none; border: 0; padding: 0; cursor: pointer; color: var(--cream-soft); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
+  .link:hover { color: var(--cream); }
+  .add { display: block; margin: 4px auto 26px; }
+  .summary { text-align: center; border-bottom: 1px solid rgba(246,236,226,.14); padding-bottom: 20px; margin-bottom: 24px; }
+  .summary .script { font-size: 40px; margin: 0 0 8px; }
+  .summary ul { list-style: none; margin: 0; padding: 0; }
+  .summary p { margin: 8px 0 0; color: var(--cream-soft); font-style: italic; }
+  .error { color: #ffb2a6; font-size: 15px; font-style: italic; text-align: center; margin: -8px 0 16px; }
+  .error:empty { display: none; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .actions > :only-child { margin: 0 auto; }
+  .done { text-align: center; padding: 10px 0; }
+  .done .script { font-size: 64px; margin: 0 0 12px; }
+  .done p { color: var(--cream-soft); font-style: italic; margin: 0 0 20px; }
+  .demo-note { text-align: center; font-size: 13px; font-style: italic; color: #ffb2a6; margin: 18px 0 0; }
+
+  .closing { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+  .closing .sig { font-size: 64px; margin: 6px 0 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+    .reveal, .pola.reveal { opacity: 1; transform: none; translate: none; }
+  }
+</style>
+</head>
+<body class="velvet locked">
+
+<!-- =================== ENVELOPE =================== -->
+<div class="stage" id="env" role="button" tabindex="0" aria-label="Einladung öffnen">
+  <div class="stage-fallback" aria-hidden="true"><span class="script"><span class="ch" style="--d:5">A</span><span class="ch" style="--d:4">n</span><span class="ch" style="--d:3">n</span><span class="ch" style="--d:2">a</span><span class="ch" style="--d:1"> </span><span class="ch" style="--d:0">&amp;</span><span class="ch" style="--d:1"> </span><span class="ch" style="--d:2">M</span><span class="ch" style="--d:3">a</span><span class="ch" style="--d:4">x</span><span class="ch" style="--d:5">i</span></span></div>
+  <canvas id="envGL" aria-hidden="true"></canvas>
+  <div class="veil"></div>
+  <div class="stage-foot"><div class="hint">Zum Öffnen tippen</div></div>
+</div>
+
+<!-- =================== CONTENT =================== -->
+<main id="main">
+
+  <section class="hero">
+    <div class="col">
+      <div class="caps reveal">A day to remember<br>A night to celebrate</div>
+      <h1 class="script reveal d1" id="names"></h1>
+      <div class="strip-wrap">
+        <div class="slot" aria-hidden="true"></div>
+        <div class="strip-mask">
+          <figure class="strip" id="strip" style="margin:0">
+            <img src="media/kiss.jpg" alt="Anna und Maxi">
+            <img src="media/walk.jpg" alt="Anna und Maxi Hand in Hand auf einer Wiese">
+            <figcaption class="date" id="stripDate"></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="caps scroll-cue" style="font-size:10px">Scrollen<span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="col">
+      <p class="lede reveal">Im kleinen Kreis geben wir uns das Ja-Wort und genießen diesen besonderen Moment ganz bewusst.</p>
+      <p class="lede reveal d1">Umso mehr freuen wir uns, danach mit euch zu feiern. Daher laden wir euch herzlich zu unserer <strong>Standesamt-Afterparty</strong> ein.</p>
+      <div class="divider reveal"></div>
+      <p class="lede soft reveal">Lasst uns bei guten Gesprächen, leckeren Drinks, Musik und ausgelassener Stimmung auf die Liebe und das Leben anstoßen.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="col">
+      <div class="caps reveal">Save the date</div>
+      <div class="bigdate reveal d1" id="bigDate"></div>
+      <div class="weekday reveal d1" id="weekday"></div>
+      <div class="timeline">
+        <div class="t-item reveal"><div class="time" id="tStart"></div><span class="caps">Beginn</span><p>Ankommen, anstoßen, feiern.</p></div>
+        <div class="t-line reveal"></div>
+        <div class="t-item reveal"><div class="time" id="tEnd"></div><span class="caps">Ende</span><p>Bis dahin gehört die Tanzfläche euch.</p></div>
+      </div>
+      <div class="cal reveal">
+        <button type="button" class="pill" id="icsBtn">In den Kalender</button>
+        <a class="pill" id="gcalBtn" target="_blank" rel="noopener">Google Kalender</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="col">
+      <h2 class="script countdown-title reveal">Countdown</h2>
+      <p class="reveal d1" style="font-style:italic;color:var(--cream-soft);margin:6px 0 0">bis zu unserem besonderen Tag</p>
+      <div class="divider reveal d1"></div>
+      <div class="count reveal d2" id="count" aria-live="off"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="col">
+      <div class="caps reveal">Die Location</div>
+      <div class="venue-name reveal d1" id="venueName"></div>
+      <div class="venue-city reveal d1" id="venueCity"></div>
+      <a class="pill reveal d2" id="venueLink" target="_blank" rel="noopener">Route planen</a>
+    </div>
+  </section>
+
+  <section aria-label="Fotos">
+    <div class="col">
+      <div class="polas">
+        <figure class="pola reveal" style="margin:0"><img src="media/ring.jpg" alt="Anna und Maxi Hand in Hand, mit Verlobungsring" loading="lazy"><figcaption></figcaption></figure>
+        <figure class="pola reveal d1" style="margin:0"><img src="media/dog.jpg" alt="Ein kleiner Spitz zwischen den Händen von Anna und Maxi" loading="lazy"><figcaption></figcaption></figure>
+        <figure class="pola reveal d2" style="margin:0"><img src="media/hands.jpg" alt="Annas und Maxis Hände vor einer Sommerwiese" loading="lazy"><figcaption id="polaCap"></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="info">
+    <div class="col">
+      <div class="caps reveal">Dresscode</div>
+      <div class="script reveal d1">Summer Chic</div>
+      <p class="reveal d2">Wir freuen uns auf sommerlich-elegante Outfits. Weiß bleibt an diesem Tag natürlich der Braut vorbehalten.</p>
+      <div class="divider reveal" style="margin:56px auto"></div>
+      <div class="caps reveal">Übernachtung</div>
+      <div class="hotel reveal d1" id="hotelName"></div>
+      <div class="hotel-city reveal d1" id="hotelCity"></div>
+      <p class="reveal d2">Für alle mit weiterer Anreise, die den Abend entspannt ausklingen lassen möchten.</p>
+      <a class="pill reveal d2" id="hotelLink" target="_blank" rel="noopener" style="margin-top:18px">Hotel ansehen</a>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="rsvp" id="rsvpSection">
+    <div class="col">
+      <div class="caps reveal">Zu- oder Absage</div>
+      <h2 class="script reveal d1">Seid ihr dabei?</h2>
+      <p class="deadline reveal d1" id="deadline"></p>
+
+      <form class="rsvp-card reveal d2" id="rsvp" novalidate aria-live="polite">
+        <div id="formArea">
+          <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
+          <div class="step active" data-step="0">
+            <label class="field">
+              <span class="caps">Dein Name</span>
+              <input class="line" type="text" id="name" autocomplete="name" placeholder="Vor- und Nachname">
+            </label>
+            <div class="choices" role="group" aria-label="Kommst du?">
+              <button type="button" class="choice" data-attending="yes" aria-pressed="false"><span class="ring"></span><span><strong>Ich bin dabei</strong><small>Ich feiere mit euch!</small></span></button>
+              <button type="button" class="choice" data-attending="no" aria-pressed="false"><span class="ring"></span><span><strong>Ich kann leider nicht</strong><small>Ich stoße aus der Ferne an.</small></span></button>
+            </div>
+            <p class="error" id="err0"></p>
+            <div class="actions"><button type="button" class="pill solid" data-next>Weiter</button></div>
+          </div>
+
+          <div class="step" data-step="1">
+            <p class="q">Essenswünsche</p>
+            <div id="guests"></div>
+            <button type="button" class="link add" id="addGuest">+ Weitere Person</button>
+            <label class="field">
+              <span class="caps">Allergien <span class="opt">(optional)</span></span>
+              <input class="line" type="text" id="allergies" placeholder="z. B. Nüsse, Laktose, Gluten" style="font-size:20px">
+            </label>
+            <p class="error" id="err1"></p>
+            <div class="actions">
+              <button type="button" class="link" data-back>← Zurück</button>
+              <button type="button" class="pill solid" data-next>Weiter</button>
+            </div>
+          </div>
+
+          <div class="step" data-step="2">
+            <div class="summary" id="summary"></div>
+            <label class="field">
+              <span class="caps">E-Mail <span class="opt">(optional, für Updates)</span></span>
+              <input class="line" type="email" id="email" autocomplete="email" style="font-size:20px">
+            </label>
+            <label class="field">
+              <span class="caps">Ein paar Worte an uns <span class="opt">(optional)</span></span>
+              <textarea class="line" id="message" placeholder="Glückwünsche, ein Musikwunsch …"></textarea>
+            </label>
+            <div class="hp" aria-hidden="true"><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+            <p class="error" id="err2"></p>
+            <div class="actions">
+              <button type="button" class="link" data-back>← Zurück</button>
+              <button type="submit" class="pill solid" id="submitBtn">Absenden</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="done" id="done" hidden>
+          <div class="script" id="doneTitle"></div>
+          <p id="doneText"></p>
+          <button type="button" class="link" id="again">Antwort ändern</button>
+        </div>
+        <p class="demo-note" id="demoNote" hidden>Demo-Modus: Antworten werden nur in diesem Browser gespeichert, bis das Google Sheet verbunden ist.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="col">
+      <p class="lede soft reveal">Wir freuen uns sehr darauf, diesen besonderen Anlass mit euch zu teilen und gemeinsam einen unvergesslichen Abend zu verbringen.</p>
+      <div class="caps reveal d1" style="margin-top:34px">In Liebe</div>
+      <div class="script sig reveal d2" id="sig"></div>
+    </div>
+  </section>
+</main>
+<button type="button" class="pill solid fab" id="fab">Zu- oder absagen</button>
+
+<script>
+/* =========================================================
+   HIER DIE DETAILS ANPASSEN
+   ========================================================= */
+const CONFIG = {
+  partner1: "Anna",
+  partner2: "Maxi",
+  date: "2027-07-02T16:00:00",           // Beginn
+  end: "02:00",
+  venue: "LIKKA",
+  venueCity: "Landsberg am Lech",
+  hotel: "Art Hotel ANA Goggl",
+  hotelCity: "Landsberg am Lech",
+  rsvpBy: "2027-04-30",
+  maxGuests: 4,
+  endpoint: ""                            // Google Apps Script Web-App-URL (siehe README.md)
+};
+
+/* ========================================================= */
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (iso, o) => new Intl.DateTimeFormat("de-DE", o).format(new Date(iso));
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const maps = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const p1 = CONFIG.partner1, p2 = CONFIG.partner2;
+const d = new Date(CONFIG.date);
+const dd = String(d.getDate()).padStart(2, "0"), mm = String(d.getMonth() + 1).padStart(2, "0"), yyyy = d.getFullYear();
+
+/* ---------- Text ---------- */
+window.ENV_INFO = { p1, p2, date: `${dd} · ${mm} · ${yyyy}` };
+$("#names").innerHTML = `${esc(p1)}<span class="amp">&amp;</span>${esc(p2)}`;
+$("#stripDate").textContent = `${dd}.${mm}.${yyyy}`;
+$("#bigDate").textContent = `${dd}.${mm}.${yyyy}`;
+$("#weekday").textContent = fmt(CONFIG.date, { weekday: "long" });
+$("#tStart").textContent = fmt(CONFIG.date, { hour: "2-digit", minute: "2-digit" });
+$("#tEnd").textContent = CONFIG.end;
+$("#venueName").textContent = CONFIG.venue;
+$("#venueCity").textContent = CONFIG.venueCity;
+$("#venueLink").href = maps(`${CONFIG.venue} ${CONFIG.venueCity}`);
+$("#hotelName").textContent = CONFIG.hotel;
+$("#hotelCity").textContent = CONFIG.hotelCity;
+$("#hotelLink").href = maps(`${CONFIG.hotel} ${CONFIG.hotelCity}`);
+$("#deadline").textContent = `Wir bitten um eure Antwort bis spätestens ${fmt(CONFIG.rsvpBy, { day: "2-digit", month: "2-digit", year: "numeric" })}.`;
+$("#sig").textContent = `${p1} & ${p2}`;
+
+/* ---------- Open envelope (3D scene lives in the module script below) ---------- */
+const env = $("#env"), main = $("#main");
+let opened = false, finished = false;
+function finish() {
+  if (finished) return; finished = true;
+  scrollTo(0, 0); env.classList.add("veil-on", "fade"); main.classList.add("show"); observe();
+  document.body.classList.remove("locked");
+  setTimeout(() => { env.classList.add("gone"); window.env3d?.dispose(); }, 650);
+  setTimeout(() => $("#strip").classList.add("out"), 900);
+}
+function openEnvelope(instant) {
+  if (!instant && !env.classList.contains("ready") && performance.now() < 8000) return; // still preloading
+  if (opened) { finish(); return; }          // second tap skips the animation
+  opened = true;
+  if (instant || reduced) { env.classList.add("gone"); finished = true; main.classList.add("show"); observe(); document.body.classList.remove("locked"); $("#strip").classList.add("out"); window.env3d?.dispose(); return; }
+  if (!window.env3d) { finish(); return; }   // WebGL unavailable: go straight to the invite
+  try { navigator.vibrate?.(12); } catch (e) {}
+  env.classList.add("open");
+  window.env3d.open(finish);
+  setTimeout(finish, 7000);                  // safety net
+}
+env.addEventListener("click", () => openEnvelope(false));
+env.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openEnvelope(false); } });
+
+/* ---------- Calendar ---------- */
+const icsStamp = t => t.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+function calDates() {
+  const start = new Date(CONFIG.date);
+  const [eh, em] = CONFIG.end.split(":").map(Number);
+  const end = new Date(start); end.setHours(eh, em, 0, 0); if (end <= start) end.setDate(end.getDate() + 1);
+  return [start, end];
+}
+$("#icsBtn").addEventListener("click", () => {
+  const [a, b] = calDates();
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Anna & Maxi//Einladung//DE", "BEGIN:VEVENT",
+    `UID:${icsStamp(a)}-anna-maxi@einladung`, `DTSTAMP:${icsStamp(new Date())}`, `DTSTART:${icsStamp(a)}`, `DTEND:${icsStamp(b)}`,
+    `SUMMARY:${p1} & ${p2} – Standesamt-Afterparty`, `LOCATION:${CONFIG.venue}\\, ${CONFIG.venueCity}`,
+    "DESCRIPTION:Dresscode: summer chic", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+  const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+  const a2 = document.createElement("a"); a2.href = url; a2.download = "anna-maxi-02-07-2027.ics";
+  document.body.appendChild(a2); a2.click(); a2.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+});
+(() => {
+  const [a, b] = calDates();
+  $("#gcalBtn").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+    "&text=" + encodeURIComponent(`${p1} & ${p2} – Standesamt-Afterparty`) +
+    "&dates=" + icsStamp(a) + "/" + icsStamp(b) +
+    "&location=" + encodeURIComponent(`${CONFIG.venue}, ${CONFIG.venueCity}`) +
+    "&details=" + encodeURIComponent("Dresscode: summer chic");
+})();
+
+/* ---------- Floating RSVP button ---------- */
+let rsvpVisible = false, heroVisible = true, rsvpDone = false;
+const fab = $("#fab");
+const fabUpdate = () => fab.classList.toggle("show", !heroVisible && !rsvpVisible && !rsvpDone);
+new IntersectionObserver(es => es.forEach(e => { heroVisible = e.isIntersecting; fabUpdate(); })).observe($(".hero"));
+new IntersectionObserver(es => es.forEach(e => { rsvpVisible = e.isIntersecting; fabUpdate(); }), { rootMargin: "0px 0px -20% 0px" }).observe($("#rsvpSection"));
+fab.addEventListener("click", () => $("#rsvpSection").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }));
+
+/* ---------- Scroll reveals ---------- */
+function observe() {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  $$(".reveal").forEach(el => io.observe(el));
+}
+
+/* ---------- Countdown ---------- */
+function tick() {
+  const ms = d - new Date();
+  if (ms <= 0) { $("#count").innerHTML = `<div class="script" style="font-size:48px">Heute ist es so weit!</div>`; return; }
+  const parts = [[Math.floor(ms / 864e5), "Tage"], [Math.floor(ms / 36e5) % 24, "Std"], [Math.floor(ms / 6e4) % 60, "Min"], [Math.floor(ms / 1e3) % 60, "Sek"]];
+  $("#count").innerHTML = parts.map(([n, l], i) => `${i ? "<i>:</i>" : ""}<div><b>${i ? String(n).padStart(2, "0") : n}</b><span>${l}</span></div>`).join("");
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- RSVP ---------- */
+const MEALS = [["alles", "Alles"], ["vegetarisch", "Vegetarisch"], ["vegan", "Vegan"]];
+const state = { step: 0, attending: null, guests: [{ name: "", meal: null }] };
+function goto(step) {
+  state.step = step;
+  $$(".step").forEach(s => s.classList.toggle("active", +s.dataset.step === step));
+  $$(".dots i").forEach((t, i) => { t.classList.toggle("on", i <= step); t.classList.toggle("skip", i === 1 && state.attending === "no"); });
+  $$(".error").forEach(e => e.textContent = "");
+  if (step === 2) renderSummary();
+  if (step > 0) $("#rsvp").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+}
+$$("[data-attending]").forEach(b => b.addEventListener("click", () => {
+  state.attending = b.dataset.attending;
+  $$("[data-attending]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("#err0").textContent = "";
+}));
+$("#name").addEventListener("input", e => { state.guests[0].name = e.target.value; e.target.classList.remove("invalid"); });
+$$("[data-next]").forEach(b => b.addEventListener("click", () => {
+  if (state.step === 0) {
+    const name = $("#name").value.trim();
+    if (!name) { $("#name").classList.add("invalid"); $("#err0").textContent = "Bitte trag deinen Namen ein."; $("#name").focus(); return; }
+    if (!state.attending) { $("#err0").textContent = "Bitte wähle, ob du dabei bist."; return; }
+    state.guests[0].name = name; renderGuests();
+    goto(state.attending === "yes" ? 1 : 2);
+  } else if (state.step === 1) {
+    if (state.guests.some(g => !g.name.trim())) { $("#err1").textContent = "Bitte trag für jede Person einen Namen ein."; markGuests(); return; }
+    if (state.guests.some(g => !g.meal)) { $("#err1").textContent = "Bitte wähle für jede Person eine Option."; return; }
+    goto(2);
+  }
+}));
+$$("[data-back]").forEach(b => b.addEventListener("click", () => goto(state.step === 2 && state.attending === "yes" ? 1 : 0)));
+
+function renderGuests() {
+  $("#guests").innerHTML = state.guests.map((g, i) => `
+    <div class="guest" data-i="${i}">
+      <div class="guest-head">
+        ${i === 0 ? `<span class="who">${esc((g.name || "Du").split(/\s+/)[0])}</span>` : `<span class="caps">Person ${i + 1}</span><button type="button" class="link remove">Entfernen</button>`}
+      </div>
+      ${i > 0 ? `<input class="line" type="text" value="${esc(g.name)}" placeholder="Vor- und Nachname" aria-label="Name">` : ""}
+      <div class="meals" role="group" aria-label="Essen">
+        ${MEALS.map(([k, l]) => `<button type="button" class="choice" data-meal="${k}" aria-pressed="${g.meal === k}"><span class="ring"></span><strong>${l}</strong></button>`).join("")}
+      </div>
+    </div>`).join("");
+  $("#addGuest").hidden = state.guests.length >= CONFIG.maxGuests;
+}
+function markGuests() { $$("#guests .guest").forEach(el => { const inp = $("input", el); if (inp && !state.guests[+el.dataset.i].name.trim()) inp.classList.add("invalid"); }); }
+$("#guests").addEventListener("click", e => {
+  const card = e.target.closest(".guest"); if (!card) return;
+  const i = +card.dataset.i, mb = e.target.closest("[data-meal]");
+  if (mb) { state.guests[i].meal = mb.dataset.meal; $$("[data-meal]", card).forEach(b => b.setAttribute("aria-pressed", b === mb)); $("#err1").textContent = ""; }
+  if (e.target.closest(".remove")) { state.guests.splice(i, 1); renderGuests(); }
+});
+$("#guests").addEventListener("input", e => { const card = e.target.closest(".guest"); if (!card) return; state.guests[+card.dataset.i].name = e.target.value; e.target.classList.remove("invalid"); });
+$("#addGuest").addEventListener("click", () => { state.guests.push({ name: "", meal: null }); renderGuests(); $("#guests .guest:last-child input").focus(); });
+
+const mealLabel = k => (MEALS.find(m => m[0] === k) || [, ""])[1];
+function renderSummary() {
+  const yes = state.attending === "yes";
+  let h = `<div class="script">${yes ? "Wie schön!" : "Wie schade!"}</div>`;
+  if (yes) {
+    h += `<ul>${state.guests.map(g => `<li>${esc(g.name)} · ${mealLabel(g.meal)}</li>`).join("")}</ul>`;
+    const al = $("#allergies").value.trim(); if (al) h += `<p>Allergien: ${esc(al)}</p>`;
+  } else h += `<p>${esc(state.guests[0].name)} kann leider nicht dabei sein.</p>`;
+  $("#summary").innerHTML = h;
+}
+
+$("#rsvp").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (state.step !== 2) return;
+  const email = $("#email").value.trim();
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $("#email").classList.add("invalid"); $("#err2").textContent = "Diese E-Mail-Adresse sieht nicht ganz richtig aus."; return; }
+  if ($("#website").value) { showDone(); return; }
+  const yes = state.attending === "yes";
+  const payload = {
+    submissionId: crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2),
+    attending: yes ? "Yes" : "No",
+    partyName: state.guests[0].name.trim(),
+    guests: yes ? state.guests.map(g => ({ name: g.name.trim(), meal: mealLabel(g.meal) }))
+                : [{ name: state.guests[0].name.trim(), meal: "" }],
+    allergies: yes ? $("#allergies").value.trim() : "",
+    email, message: $("#message").value.trim(), language: "de", submittedAt: new Date().toISOString()
+  };
+  const btn = $("#submitBtn"); btn.disabled = true; btn.textContent = "Wird gesendet …";
+  try {
+    if (CONFIG.endpoint) {
+      await fetch(CONFIG.endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(payload) });
+    } else {
+      try { const all = JSON.parse(localStorage.getItem("rsvp-demo") || "[]"); all.push(payload); localStorage.setItem("rsvp-demo", JSON.stringify(all)); } catch (e) {}
+      console.info("RSVP (Demo-Modus):", payload);
+      await new Promise(r => setTimeout(r, 600));
+    }
+    showDone();
+  } catch (err) {
+    console.error(err);
+    $("#err2").textContent = `Da ist etwas schiefgelaufen. Bitte versuch es nochmal oder schreib ${p2} direkt.`;
+  } finally { btn.disabled = false; btn.textContent = "Absenden"; }
+});
+function showDone() {
+  const yes = state.attending === "yes", first = state.guests[0].name.trim().split(/\s+/)[0];
+  $("#formArea").hidden = true; $("#done").hidden = false; rsvpDone = true; fabUpdate();
+  $("#doneTitle").textContent = yes ? "Bis bald!" : "Danke dir";
+  $("#doneText").textContent = yes
+    ? `Danke, ${first}! Wir freuen uns riesig, am ${dd}.${mm}. mit dir anzustoßen.`
+    : `Schade, ${first}, du wirst uns fehlen. Danke, dass du Bescheid gibst.`;
+  $("#rsvp").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+}
+$("#again").addEventListener("click", () => { $("#done").hidden = true; $("#formArea").hidden = false; goto(0); });
+$("#demoNote").hidden = !!CONFIG.endpoint;
+
+if (location.hash === "#rsvp") { openEnvelope(true); setTimeout(() => $("#rsvpSection").scrollIntoView(), 50); }
+</script>
+<!-- =================== 3D ENVELOPE (Three.js) =================== -->
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const stage = document.getElementById("env");
+const canvas = document.getElementById("envGL");
+const INFO = window.ENV_INFO || { p1: "Anna", p2: "Maxi", date: "02 · 07 · 2027" };
+
+if (!stage.classList.contains("gone")) init().catch(err => console.warn("3D envelope unavailable:", err));
+
+async function init() {
+  /* ---------- renderer / scene ---------- */
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = .9;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
+  scene.environmentIntensity = .35;
+
+  const camera = new THREE.PerspectiveCamera(30, 1, .01, 50);
+
+  const sun = new THREE.DirectionalLight(0xffe9d2, 1.9);
+  sun.position.set(-1.1, 1.9, 2.6);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -1.6, right: 1.6, top: 2.6, bottom: -1.4, near: .5, far: 8 });
+  sun.shadow.bias = -.0004; sun.shadow.normalBias = .004; sun.shadow.radius = 7; sun.shadow.blurSamples = 16;
+  scene.add(sun, sun.target);
+  scene.add(new THREE.AmbientLight(0xffe8d6, .35));
+
+  /* ---------- helpers ---------- */
+  const W = 1, H = 1.42, HH = H / 2;
+  const mkCanvas = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d")]; };
+  const tex = (c, color = true) => { const t = new THREE.CanvasTexture(c); if (color) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t; };
+  // planar UVs from a bounding box (ShapeGeometry gives raw shape coords)
+  const fitUV = (geo, x0, y0, w, h) => {
+    const p = geo.attributes.position, uv = geo.attributes.uv;
+    for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) - x0) / w, (p.getY(i) - y0) / h);
+    uv.needsUpdate = true; return geo;
+  };
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  await Promise.race([Promise.all([
+    document.fonts.load('120px "Pinyon Script"'), document.fonts.load('40px "Cormorant Garamond"')]), sleep(2500)]);
+
+  // paper grain (bump)
+  const [gC, gX] = mkCanvas(256, 256);
+  { const img = gX.createImageData(256, 256);
+    for (let i = 0; i < img.data.length; i += 4) { const v = 118 + Math.random() * 20; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
+    gX.putImageData(img, 0, 0); }
+  const grain = tex(gC, false); grain.wrapS = grain.wrapT = THREE.RepeatWrapping; grain.repeat.set(5, 5);
+
+  const paperNoise = (ctx, w, h, a = .05) => {
+    for (let i = 0; i < w * h / 90; i++) {
+      ctx.fillStyle = Math.random() < .5 ? `rgba(110,85,60,${a * Math.random()})` : `rgba(255,255,255,${a * 1.4 * Math.random()})`;
+      ctx.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2);
+    }
+  };
+  // cotton-paper relief: mottled formation + fine grain + scattered fibres (used as bump + subtle colour overlay)
+  const fiberPaper = (w, h) => {
+    const [c, x] = mkCanvas(w, h);
+    x.fillStyle = "#808080"; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 260; i++) { // formation / mottling
+      const r = 20 + Math.random() * 90, px = Math.random() * w, py = Math.random() * h, g = x.createRadialGradient(px, py, 0, px, py, r);
+      const v = Math.random() < .5 ? "255,255,255" : "0,0,0"; g.addColorStop(0, `rgba(${v},.08)`); g.addColorStop(1, `rgba(${v},0)`);
+      x.fillStyle = g; x.fillRect(px - r, py - r, 2 * r, 2 * r);
+    }
+    const img = x.getImageData(0, 0, w, h), d = img.data; // fine tooth
+    for (let i = 0; i < d.length; i += 4) { const n = (Math.random() - .5) * 26; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+    x.putImageData(img, 0, 0);
+    x.lineCap = "round";
+    for (let i = 0; i < 2600; i++) { // fibres
+      const px = Math.random() * w, py = Math.random() * h, a = Math.random() * Math.PI * 2, L = 8 + Math.random() * 38;
+      const ex = px + Math.cos(a) * L, ey = py + Math.sin(a) * L, bend = (Math.random() - .5) * L * .6;
+      x.strokeStyle = Math.random() < .6 ? `rgba(255,255,255,${.12 + Math.random() * .16})` : `rgba(0,0,0,${.08 + Math.random() * .1})`;
+      x.lineWidth = .5 + Math.random() * 1.1;
+      x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo((px + ex) / 2 - Math.sin(a) * bend, (py + ey) / 2 + Math.cos(a) * bend, ex, ey); x.stroke();
+    }
+    return c;
+  };
+  const linerPattern = (ctx, w, h, step = 34) => {
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.fillStyle = "#521722"; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(231,183,178,.16)"; ctx.lineWidth = 1.4;
+    for (let y = -step; y < h + step; y += step) for (let x = -step; x < w + step; x += step) {
+      ctx.beginPath(); ctx.moveTo(x, y - step / 2); ctx.lineTo(x + step / 2, y); ctx.lineTo(x, y + step / 2); ctx.lineTo(x - step / 2, y); ctx.closePath(); ctx.stroke();
+    }
+    ctx.restore();
+  };
+
+  /* ---------- shapes (same path drives Three.Shape and canvas) ---------- */
+  const FLAP_D = .6; // flap depth, much blunter than before
+  function flapPath(c, k = 1) { // local coords: origin top-centre, y up
+    c.moveTo(-.5 * k, 0); c.lineTo(.5 * k, 0);
+    c.bezierCurveTo(.43 * k, -.2 * k, .24 * k, -.47 * k, .12 * k, -.555 * k);
+    c.quadraticCurveTo(0, -FLAP_D * k - .03 * k, -.12 * k, -.555 * k);
+    c.bezierCurveTo(-.24 * k, -.47 * k, -.43 * k, -.2 * k, -.5 * k, 0);
+  }
+  const NOTCH = .22; // pocket opening bottom (world y), stays above flap tip
+  function pocketPath(c) { // envelope coords: origin centre
+    c.moveTo(-.5, -HH); c.lineTo(.5, -HH); c.lineTo(.5, HH);
+    c.lineTo(.07, NOTCH + .04); c.quadraticCurveTo(0, NOTCH - .01, -.07, NOTCH + .04);
+    c.lineTo(-.5, HH); c.lineTo(-.5, -HH);
+  }
+
+  const PX = 1024; // canvas px per world unit
+  const env = new THREE.Group(); scene.add(env);
+  env.rotation.x = -.09;
+
+  const paperMat = (map, extra = {}) => new THREE.MeshStandardMaterial({ map, bumpMap: grain, bumpScale: .6, roughness: .88, metalness: 0, ...extra });
+
+  /* back panel (inside = liner) */
+  { const [c, x] = mkCanvas(PX, Math.round(PX * H));
+    x.fillStyle = "#efe6da"; x.fillRect(0, 0, c.width, c.height);
+    const m = 28; x.save(); x.beginPath(); x.rect(m, m, c.width - 2 * m, c.height - 2 * m); x.clip(); linerPattern(x, c.width, c.height); x.restore();
+    const g = new THREE.PlaneGeometry(W, H);
+    const back = new THREE.Mesh(g, paperMat(tex(c), { roughness: .95 }));
+    back.receiveShadow = true; env.add(back); }
+
+  /* card */
+  const card = new THREE.Group(); env.add(card);
+  { const cw = .9, ch = 1.3;
+    const [c, x] = mkCanvas(PX, Math.round(PX * ch / cw));
+    const g = x.createRadialGradient(c.width / 2, c.height * .3, 50, c.width / 2, c.height * .4, c.height * .8);
+    g.addColorStop(0, "#66222f"); g.addColorStop(1, "#45121d"); x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);
+    paperNoise(x, c.width, c.height, .04);
+    x.strokeStyle = "rgba(231,183,178,.45)"; x.lineWidth = 2; x.strokeRect(48, 48, c.width - 96, c.height - 96);
+    // front stays blank: after the flip the page content itself appears on it (no double text)
+    const fib = fiberPaper(c.width, c.height);
+    const fibTex = tex(fib, false);
+    const withFibres = ctx => { ctx.save(); ctx.globalCompositeOperation = "overlay"; ctx.globalAlpha = .8; ctx.drawImage(fib, 0, 0); ctx.restore(); };
+    withFibres(x);
+    const cardMat = map => new THREE.MeshStandardMaterial({ map, bumpMap: fibTex, bumpScale: 5, roughness: .86 });
+    const front = new THREE.Mesh(new THREE.PlaneGeometry(cw, ch), cardMat(tex(c)));
+    front.rotation.y = Math.PI; front.position.z = -.0006;   // faces into the envelope until flipped
+    // back of the card: plain wine, border, small monogram
+    const [bc, bx] = mkCanvas(c.width, c.height);
+    const bg = bx.createRadialGradient(bc.width / 2, bc.height * .4, 50, bc.width / 2, bc.height * .5, bc.height * .8);
+    bg.addColorStop(0, "#5e1e2a"); bg.addColorStop(1, "#43111c"); bx.fillStyle = bg; bx.fillRect(0, 0, bc.width, bc.height);
+    paperNoise(bx, bc.width, bc.height, .04);
+    bx.strokeStyle = "rgba(231,183,178,.3)"; bx.lineWidth = 2; bx.strokeRect(48, 48, bc.width - 96, bc.height - 96);
+    bx.textAlign = "center"; bx.textBaseline = "middle"; bx.fillStyle = "rgba(231,183,178,.75)";
+    bx.font = '120px "Pinyon Script", cursive'; bx.fillText(`${INFO.p1[0]}&${INFO.p2[0]}`, bc.width / 2, bc.height / 2);
+    bx.strokeStyle = "rgba(231,183,178,.4)"; bx.beginPath(); bx.arc(bc.width / 2, bc.height / 2, 120, 0, 7); bx.stroke();
+    withFibres(bx);
+    const back = new THREE.Mesh(new THREE.PlaneGeometry(cw, ch), cardMat(tex(bc)));
+    back.position.z = .0006;
+    for (const m of [front, back]) { m.castShadow = m.receiveShadow = true; card.add(m); }
+    card.position.set(0, -.03, .004); }
+
+  /* pocket (front: side + bottom flaps, baked fold shading) */
+  { const [c, x] = mkCanvas(PX, Math.round(PX * H));
+    x.setTransform(PX, 0, 0, -PX, PX / 2, HH * PX); // envelope coords
+    x.fillStyle = "#ece2d5"; x.fillRect(-.5, -HH, 1, H);
+    // side flaps
+    let g = x.createLinearGradient(-.5, 0, 0, 0); g.addColorStop(0, "#f1e9de"); g.addColorStop(1, "#e7dccd");
+    x.fillStyle = g; x.beginPath(); x.moveTo(-.5, HH); x.lineTo(-.02, .06); x.lineTo(-.5, -HH); x.fill();
+    g = x.createLinearGradient(.5, 0, 0, 0); g.addColorStop(0, "#e2d6c6"); g.addColorStop(1, "#e9dfd1");
+    x.fillStyle = g; x.beginPath(); x.moveTo(.5, HH); x.lineTo(.02, .06); x.lineTo(.5, -HH); x.fill();
+    // bottom flap with soft shadow on top edge
+    x.save(); x.shadowColor = "rgba(80,55,30,.28)"; x.shadowBlur = 18; x.shadowOffsetY = -5;
+    g = x.createLinearGradient(0, -HH, 0, .05); g.addColorStop(0, "#f4ede4"); g.addColorStop(1, "#ebe1d4");
+    x.fillStyle = g; x.beginPath(); x.moveTo(-.5, -HH);
+    x.bezierCurveTo(-.33, -.36, -.15, -.07, -.06, .0); x.quadraticCurveTo(0, .045, .06, .0);
+    x.bezierCurveTo(.15, -.07, .33, -.36, .5, -HH); x.closePath(); x.fill(); x.restore();
+    x.setTransform(1, 0, 0, 1, 0, 0); paperNoise(x, c.width, c.height);
+    const shape = new THREE.Shape(); pocketPath(shape);
+    const geo = fitUV(new THREE.ShapeGeometry(shape, 24), -.5, -HH, W, H);
+    const pocket = new THREE.Mesh(geo, paperMat(tex(c)));
+    pocket.position.z = .008; pocket.castShadow = pocket.receiveShadow = true; env.add(pocket); }
+
+  /* baked soft shadow of the closed flap */
+  const flapShadow = (() => {
+    const [c, x] = mkCanvas(512, 400);
+    x.setTransform(400, 0, 0, -400, 256, 40);
+    x.shadowColor = "rgba(60,38,20,.7)"; x.shadowBlur = 16; x.shadowOffsetY = 4000; // draw shape off-canvas, keep only its blurred shadow
+    x.beginPath(); x.save(); x.translate(0, 10); flapPath(x); x.restore(); x.fillStyle = "#000"; x.fill();
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(512 / 400, 400 / 400), new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthWrite: false, opacity: .8 }));
+    m.position.set(0, HH + 40 / 400 - .5 - .012, .0088); env.add(m); return m;
+  })();
+
+  /* flap: front paper + back liner, hinged on top edge, slightly sprung */
+  const flapPivot = new THREE.Group(); flapPivot.position.set(0, HH, .0095); env.add(flapPivot);
+  { const shape = new THREE.Shape(); flapPath(shape);
+    const geo = fitUV(new THREE.ShapeGeometry(shape, 40), -.5, -(FLAP_D + .04), W, FLAP_D + .04);
+    const p = geo.attributes.position;
+    for (let i = 0; i < p.count; i++) { const t = -p.getY(i) / FLAP_D; p.setZ(i, .002 * t * t); }
+    geo.computeVertexNormals();
+    const fh = Math.round(PX * (FLAP_D + .04));
+    const [fc, fx] = mkCanvas(PX, fh);
+    let g = fx.createLinearGradient(0, 0, PX * .3, fh); g.addColorStop(0, "#f7f1e9"); g.addColorStop(.6, "#efe6da"); g.addColorStop(1, "#e7dbcc");
+    fx.fillStyle = g; fx.fillRect(0, 0, PX, fh); paperNoise(fx, PX, fh);
+    fx.setTransform(PX, 0, 0, -PX, PX / 2, 0); fx.strokeStyle = "rgba(255,255,255,.7)"; fx.lineWidth = 2 / PX;
+    fx.beginPath(); flapPath(fx, .997); fx.stroke();
+    const [bc, bx] = mkCanvas(PX, fh);
+    bx.fillStyle = "#efe6da"; bx.fillRect(0, 0, PX, fh);
+    bx.setTransform(PX, 0, 0, -PX, PX / 2, 0);
+    bx.save(); bx.beginPath(); bx.translate(0, -.022); flapPath(bx, .945); bx.clip(); linerPattern(bx, PX, fh); bx.restore();
+    bx.save(); bx.translate(0, -.05); bx.beginPath(); flapPath(bx, .86); bx.strokeStyle = "rgba(199,154,91,.6)"; bx.lineWidth = 1.5 / PX; bx.stroke(); bx.restore();
+    const front = new THREE.Mesh(geo, paperMat(tex(fc), { side: THREE.FrontSide }));
+    const back = new THREE.Mesh(geo, paperMat(tex(bc), { side: THREE.BackSide, roughness: .95 }));
+    front.castShadow = true; front.receiveShadow = back.receiveShadow = true;
+    flapPivot.add(front, back); }
+
+  /* wax seal: extruded organic blob + bump-mapped A&M impression */
+  const SEAL_R = .118, SEAL_Y = HH - .592; // centred on the flap tip: half on flap, half on pocket
+  const sealOuter = new THREE.Group(), sealHinge = new THREE.Group(), seal = new THREE.Group();
+  const PEEL_AXIS = .55; // peel starts at the lower-left edge
+  sealOuter.position.set(0, SEAL_Y, .0115); sealOuter.rotation.z = PEEL_AXIS;
+  sealHinge.position.set(0, SEAL_R, 0); seal.position.set(0, -SEAL_R, 0); seal.rotation.z = -PEEL_AXIS;
+  sealOuter.add(sealHinge); sealHinge.add(seal); env.add(sealOuter);
+  const sealMats = []; let sealAO;
+  { let sd = 7; const rnd = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+    const blob = (r, n, jit) => {
+      const pts = []; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, rr = r * (1 + (rnd() - .5) * jit); pts.push([Math.cos(a) * rr, Math.sin(a) * rr]); }
+      const sh = new THREE.Shape(); const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const s0 = mid(pts[n - 1], pts[0]); sh.moveTo(s0[0], s0[1]);
+      for (let i = 0; i < n; i++) { const m = mid(pts[i], pts[(i + 1) % n]); sh.quadraticCurveTo(pts[i][0], pts[i][1], m[0], m[1]); }
+      return sh;
+    };
+    // impression: colour + bump
+    const S = 512, [cc, cx] = mkCanvas(S, S), [bc, bx] = mkCanvas(S, S), c0 = S / 2, ir = S * .31;
+    let g = cx.createRadialGradient(c0 * .8, c0 * .7, 10, c0, c0, c0); g.addColorStop(0, "#8a1d27"); g.addColorStop(1, "#5c0f19");
+    cx.fillStyle = g; cx.fillRect(0, 0, S, S);
+    cx.fillStyle = "rgba(60,5,12,.22)"; cx.beginPath(); cx.arc(c0, c0, ir, 0, 7); cx.fill();
+    g = bx.createRadialGradient(c0, c0, 0, c0, c0, c0); g.addColorStop(0, "#9a9a9a"); g.addColorStop(.75, "#8a8a8a"); g.addColorStop(1, "#5a5a5a");
+    bx.fillStyle = g; bx.fillRect(0, 0, S, S);
+    bx.shadowColor = "#000"; bx.shadowBlur = 6;
+    bx.fillStyle = "#555"; bx.beginPath(); bx.arc(c0, c0, ir, 0, 7); bx.fill();             // pressed-in disc
+    bx.shadowBlur = 3; bx.shadowColor = "#fff";
+    bx.strokeStyle = "#c8c8c8"; bx.lineWidth = 9; bx.beginPath(); bx.arc(c0, c0, ir, 0, 7); bx.stroke(); // raised rim
+    bx.setLineDash([3, 9]); bx.lineWidth = 3; bx.strokeStyle = "#8a8a8a"; bx.beginPath(); bx.arc(c0, c0, ir * .86, 0, 7); bx.stroke(); bx.setLineDash([]);
+    const ini = `${INFO.p1[0]}&${INFO.p2[0]}`;
+    bx.font = `${Math.round(ir * .82)}px "Pinyon Script", cursive`; bx.textAlign = "center"; bx.textBaseline = "middle";
+    bx.shadowBlur = 4; bx.fillStyle = "#d8d8d8"; bx.fillText(ini, c0, c0 + ir * .08);  // raised letters
+    cx.font = bx.font; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillStyle = "rgba(255,170,170,.10)"; cx.fillText(ini, c0 - 1, c0 + ir * .08 - 1);
+    const cmap = tex(cc), bmap = tex(bc, false);
+    for (const t of [cmap, bmap]) { t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.repeat.set(1 / (2 * SEAL_R), 1 / (2 * SEAL_R)); t.offset.set(.5, .5); }
+    const waxMat = () => new THREE.MeshPhysicalMaterial({ map: cmap, bumpMap: bmap, bumpScale: 5, roughness: .5, clearcoat: .35, clearcoatRoughness: .35, transparent: true });
+    const top = new THREE.Mesh(new THREE.ExtrudeGeometry(blob(SEAL_R - .016, 24, .1), { depth: .006, bevelEnabled: true, bevelThickness: .016, bevelSize: .016, bevelSegments: 8, curveSegments: 10 }), waxMat());
+    top.position.z = .014; // base slightly sunk into the wax pool
+    const pool = new THREE.Mesh(new THREE.ExtrudeGeometry(blob(SEAL_R * 1.13, 34, .2), { depth: .001, bevelEnabled: true, bevelThickness: .0035, bevelSize: .01, bevelSegments: 4, curveSegments: 8 }),
+      new THREE.MeshPhysicalMaterial({ color: "#6e1420", roughness: .55, clearcoat: .3, transparent: true }));
+    pool.position.z = -.003; // wax pool reaches down onto the pocket
+    for (const m of [top, pool]) { m.castShadow = true; m.receiveShadow = true; m.renderOrder = 2; seal.add(m); sealMats.push(m.material); }
+    // contact shadow where the wax meets the paper (sits it into the envelope instead of on top)
+    const [ac, ax] = mkCanvas(256, 256);
+    const ag = ax.createRadialGradient(128, 128, 0, 128, 128, 128);
+    ag.addColorStop(0, "rgba(55,20,14,.55)"); ag.addColorStop(.62, "rgba(55,20,14,.5)"); ag.addColorStop(.78, "rgba(55,20,14,.18)"); ag.addColorStop(1, "rgba(55,20,14,0)");
+    ax.fillStyle = ag; ax.fillRect(0, 0, 256, 256);
+    sealAO = new THREE.Mesh(new THREE.PlaneGeometry(SEAL_R * 3, SEAL_R * 3), new THREE.MeshBasicMaterial({ map: tex(ac), transparent: true, depthTest: false, depthWrite: false }));
+    sealAO.position.set(.006, -.008, -.003); sealAO.renderOrder = 1; seal.add(sealAO);
+  }
+
+  /* table + contact shadow */
+  { const [c, x] = mkCanvas(512, 512);
+    x.fillStyle = "#e9dfd2"; x.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 512; i += 3) { x.fillStyle = `rgba(120,95,70,${.03 + Math.random() * .03})`; x.fillRect(0, i, 512, 1); x.fillRect(i, 0, 1, 512); }
+    paperNoise(x, 512, 512, .06);
+    const t = tex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 6);
+    const table = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshStandardMaterial({ map: t, roughness: 1 }));
+    table.position.z = -.12; table.receiveShadow = true; scene.add(table); // stays put while the envelope arrives
+    const [sc, sx] = mkCanvas(256, 340); sx.shadowColor = "rgba(50,32,18,.6)"; sx.shadowBlur = 30; sx.shadowOffsetY = 2000;
+    sx.fillRect(40, 40 - 2000, 176, 260);
+    const cs = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 1.93), new THREE.MeshBasicMaterial({ map: tex(sc), transparent: true, depthWrite: false, opacity: .55 }));
+    cs.position.set(.03, -.04, -.019); env.add(cs); }
+
+  /* ---------- camera framing ---------- */
+  const FOV = camera.fov * Math.PI / 180;
+  const frame = (vhMin, vwMin, ty) => { const a = innerWidth / innerHeight; const vh = Math.max(vhMin, vwMin / a); return { vh, ty, d: vh / (2 * Math.tan(FOV / 2)) }; };
+  const CARD_Y = .45, CARD_Z = .6; // where the card is flipped, in front of the envelope
+  const shots = () => ({
+    closed: frame(.92, .56, SEAL_Y - .12),
+    back: frame(3.0, 1.45, .68),
+    flip: (() => { const a = innerWidth / innerHeight, vh = Math.max(1.3 / .62, 1.0 / a); return { vh, ty: CARD_Y, d: CARD_Z + vh / (2 * Math.tan(FOV / 2)) }; })(),
+    card: (() => { const a = innerWidth / innerHeight, vh = Math.min(1.3, .9 / a) * .86; return { vh, ty: CARD_Y, d: CARD_Z + vh / (2 * Math.tan(FOV / 2)) }; })(),
+  });
+  let S = shots();
+  const cam = { vh: S.closed.vh, ty: S.closed.ty, d: S.closed.d };
+  const ptr = { x: 0, y: 0, tx: 0, ty: 0 };
+  function placeCamera() {
+    camera.position.set(ptr.x * .06 * cam.d, cam.ty - .1 * cam.d - ptr.y * .05 * cam.d, cam.d);
+    camera.lookAt(0, cam.ty, 0);
+  }
+  function resize() {
+    renderer.setSize(innerWidth, innerHeight, false);
+    camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+    S = shots(); if (!state.t0) Object.assign(cam, S.closed);
+  }
+  stage.addEventListener("pointermove", e => { ptr.tx = e.clientX / innerWidth - .5; ptr.ty = e.clientY / innerHeight - .5; });
+  if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== "function")
+    addEventListener("deviceorientation", e => { if (e.gamma != null) { ptr.tx = Math.max(-.5, Math.min(.5, e.gamma / 60)); ptr.ty = Math.max(-.5, Math.min(.5, (e.beta - 45) / 60)); } });
+
+  /* ---------- timeline ---------- */
+  const clamp = v => Math.min(1, Math.max(0, v));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const easeOut = t => 1 - Math.pow(1 - t, 3);
+  const easeIn = t => t * t;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const state = { t0: 0, done: null, called: false, introT0: 0 };
+
+  function animate(now) {
+    ptr.x += (ptr.tx - ptr.x) * .05; ptr.y += (ptr.ty - ptr.y) * .05;
+    const idle = now / 1000;
+    // intro: envelope glides up from below the screen and settles
+    const ia = state.introT0 ? 1 - Math.pow(1 - clamp((now - state.introT0) / 1700), 4) : 0, ib = 1 - ia;
+    env.position.y = -1.9 * ib; env.position.z = .25 * ib;
+    if (!state.t0) {
+      env.rotation.z = Math.sin(idle * .6) * .006 + .05 * ib; env.position.y += Math.sin(idle * .9) * .004;
+      env.rotation.x = -.09 - .35 * ib;
+    } else {
+      const t = (now - state.t0) / 1000;
+      // 1) seal peels up from its lower-left edge and lifts away — flap follows straight on (one motion)
+      const peel = ease(seg(t, 0, .7));
+      sealHinge.rotation.x = -peel * 1.3;
+      const away = easeIn(seg(t, .2, .95));
+      sealOuter.position.set(away * .55, SEAL_Y + away * .55, .0115 + away * .4 + peel * .012);
+      sealOuter.rotation.z = PEEL_AXIS + away * .5;
+      sealMats.forEach(m => m.opacity = 1 - seg(t, .6, .95));
+      sealAO.material.opacity = 1 - seg(t, 0, .3);
+      sealOuter.visible = t < 1.0;
+      // 2) flap opens while the seal is still lifting
+      const f = ease(seg(t, .3, 1.4));
+      flapPivot.rotation.x = -f * Math.PI * 1.012; // rests slightly behind, never in front of the card
+      flapPivot.position.z = f < .5 ? .0095 : .0015;
+      flapShadow.material.opacity = .8 * (1 - seg(t, .3, .6));
+      // 3) camera pulls back, card slides out
+      const pb = ease(seg(t, 1.0, 2.1));
+      const cs = ease(seg(t, 1.4, 2.5));            // slides straight up, staying behind the pocket
+      const OUT = HH + .65 + .04;                    // card bottom clear of the pocket
+      const lift = seg(t, 2.55, 3.4), fl = ease(seg(t, 2.7, 3.45));
+      card.position.y = lerp(-.03 + cs * (OUT + .03), CARD_Y, ease(lift));
+      card.position.z = lift > 0 ? lerp(.004, CARD_Z, easeOut(lift)) : .004;
+      card.rotation.y = fl * Math.PI;
+      card.rotation.x = Math.sin(fl * Math.PI) * -.12;
+      const pf = ease(seg(t, 2.5, 3.35));
+      // 4) push into the card
+      const pi = ease(seg(t, 3.05, 3.75));   // push in while the flip lands
+      const mix = k => lerp(lerp(lerp(S.closed[k], S.back[k], pb), S.flip[k], pf), S.card[k], pi);
+      cam.ty = mix("ty"); cam.d = mix("d");
+      env.rotation.x = -.09 * (1 - pb);
+      if (t > 3.55) stage.classList.add("veil-on");
+      if (t > 3.8 && !state.called) { state.called = true; state.done?.(); }
+    }
+    placeCamera();
+    renderer.render(scene, camera);
+  }
+
+  addEventListener("resize", resize); resize();
+  renderer.setAnimationLoop(animate);
+  await sleep(Math.max(0, 2700 - performance.now()));   // names finish writing + short hold
+  stage.classList.add("pre-out");                         // wipe the names out…
+  await sleep(1050);                                       // …then the envelope comes in (no overlap)
+  state.introT0 = performance.now();
+  stage.classList.add("ready");
+
+  window.env3d = {
+    open(cb) { state.done = cb; state.t0 = performance.now(); ptr.tx = ptr.ty = 0; },
+    dispose() { renderer.setAnimationLoop(null); removeEventListener("resize", resize); renderer.dispose(); pmrem.dispose(); },
+  };
+}
+</script>
+
+</body>
+</html>
