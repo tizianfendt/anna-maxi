@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#521722">
+<meta name="theme-color" content="#f5e4de">
 <title>Anna & Maxi · 02.07.2027</title>
 <meta name="description" content="A day to remember, a night to celebrate. Einladung zur Standesamt-Afterparty von Anna & Maxi am 02.07.2027 im LIKKA, Landsberg am Lech.">
 <!-- Link preview (WhatsApp, iMessage …). After hosting, make og:image an absolute URL, e.g. https://your-domain/media/kiss.jpg -->
@@ -14,60 +14,63 @@
 <meta property="og:url" content="https://tizianfendt.github.io/anna-maxi/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300;1,8..60,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
-    --wine: #521722;
-    --wine-deep: #40101a;
-    --wine-soft: #63202d;
-    --cream: #f6ece2;
-    --cream-soft: rgba(246,236,226,.72);
-    --cream-faint: rgba(246,236,226,.38);
-    --blush: #e7b7b2;
+    /* names kept from the old wine theme: --wine = page background, --cream = text, --blush = sage accent */
+    --wine: #f5e4de;
+    --wine-deep: #fbf6f2;
+    --wine-soft: rgba(251,246,242,.8);
+    --cream: #5a4741;
+    --cream-soft: rgba(90,71,65,.74);
+    --cream-faint: rgba(90,71,65,.34);
+    --blush: #869577;
     --gold-1: #f3d9a8; --gold-2: #c79a5b; --gold-3: #8e6532;
     --paper: #f1e8de;
     --paper-2: #e9ddd0;
-    --script: "Pinyon Script", "Snell Roundhand", cursive;
-    --serif: "Cormorant Garamond", Georgia, serif;
+    --script: "Source Serif 4", Georgia, serif; /* alts tried: Cinzel, Marcellus SC, Bodoni Moda */
+    --serif: "Source Serif 4", Georgia, serif;
     --hand: "Caveat", "Bradley Hand", cursive;
+    --sans: "Jost", "Futura", "Avenir Next", system-ui, sans-serif;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; overflow-x: clip; } /* no sideways scroll on phones */
   body {
-    background: var(--wine); color: var(--cream); font-family: var(--serif); font-size: 19px; line-height: 1.55;
+    background: var(--wine); color: var(--cream); font-family: var(--sans); font-weight: 300; font-size: 16px; line-height: 1.75;
     -webkit-font-smoothing: antialiased; overflow-x: hidden;
   }
   body.locked { overflow: hidden; height: 100dvh; }
   button, input, textarea { font: inherit; color: inherit; }
   img { display: block; max-width: 100%; }
   [hidden] { display: none !important; }
-  .caps { font-family: var(--serif); font-weight: 500; font-size: 13px; letter-spacing: .32em; text-transform: uppercase; }
-  .script { font-family: var(--script); font-weight: 400; line-height: 1; }
+  .caps { font-family: var(--sans); font-weight: 400; font-size: 11px; letter-spacing: .32em; text-transform: uppercase; }
+  .script { font-family: var(--script); font-weight: 300; line-height: 1.15; letter-spacing: .01em; } /* serif: never all caps */
 
   /* subtle velvet texture on the wine page */
   .velvet::before {
-    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .5; mix-blend-mode: soft-light;
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: .35; mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
   }
 
   /* =================== ENVELOPE (WebGL) =================== */
   .stage {
     position: fixed; inset: 0; z-index: 100; overflow: hidden; cursor: pointer; outline: none;
-    background: radial-gradient(ellipse 85% 65% at 50% 42%, #f3ece3 0%, #e6dbcd 60%, #cdbca8 100%);
+    background: radial-gradient(ellipse 85% 65% at 50% 42%, #f8eeea 0%, #eedcd6 60%, #dcc3bb 100%);
     transition: opacity 1s ease, visibility 1s;
   }
   .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .7s ease; }
   .stage.ready canvas { opacity: 1; }
   .stage::after { /* vignette */
     content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: radial-gradient(ellipse 120% 90% at 50% 45%, transparent 55%, rgba(60,40,25,.28) 100%);
+    background: radial-gradient(ellipse 120% 90% at 50% 45%, transparent 55%, rgba(120,75,65,.2) 100%);
   }
-  .stage-fallback { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: var(--wine); transition: opacity .6s; }
-  .stage-fallback .script { font-size: 56px; }
+  .stage-fallback { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #6b5650; transition: opacity .6s; }
+  .stage-fallback .script { font-size: 34px; }
   /* preloader names: one soft bloom from the middle of the word outward; each letter opens from its own
      centre with feathered edges and long overlaps, so it reads as a single movement */
   .stage-fallback .script { white-space: pre; }
   .stage-fallback .ch { display: inline-block; padding: 0 .2em; margin: 0 -.2em; }
+  .stage-fallback .amp { font-family: var(--serif); font-style: italic; font-size: .8em; color: var(--gold-2); }
   @media (prefers-reduced-motion: no-preference) {
     .stage-fallback .ch {
       -webkit-mask: linear-gradient(90deg, transparent 0, #000 38%, #000 62%, transparent 100%) 50% 50% / 0% 100% no-repeat;
@@ -92,7 +95,7 @@
   .stage.fade { opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility .6s; }
   .stage.gone { display: none; }
   .stage-foot { position: absolute; left: 0; right: 0; bottom: calc(5dvh + env(safe-area-inset-bottom)); z-index: 2; text-align: center; transition: opacity .5s; pointer-events: none; }
-  .stage-foot .hint { font-style: italic; font-size: 17px; color: #6f5646; text-shadow: 0 1px 0 rgba(255,255,255,.5); animation: breathe 2.6s ease-in-out infinite; }
+  .stage-foot .hint { font-size: 11px; letter-spacing: .34em; text-transform: uppercase; font-weight: 500; color: #8a716a; text-shadow: 0 1px 0 rgba(255,255,255,.5); animation: breathe 2.6s ease-in-out infinite; }
   @keyframes breathe { 50% { opacity: .4; } }
   .stage.open .stage-foot { opacity: 0; }
   .stage:focus-visible .stage-foot .hint { text-decoration: underline; }
@@ -103,7 +106,7 @@
   /* floating RSVP button */
   .pill.fab {
     position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 50; transform: translate(-50%, calc(100% + 60px + env(safe-area-inset-bottom))); opacity: 0; pointer-events: none;
-    white-space: nowrap; box-shadow: 0 10px 30px -8px rgba(0,0,0,.6); transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .45s ease, background .3s, color .3s, border-color .3s;
+    white-space: nowrap; box-shadow: 0 10px 30px -8px rgba(110,70,60,.35); transition: transform .7s cubic-bezier(.22,1,.36,1), opacity .45s ease, background .3s, color .3s, border-color .3s;
   }
   .pill.fab.show { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
   .cal { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 40px; }
@@ -122,13 +125,13 @@
   /* hero */
   .hero { min-height: 100dvh; padding: calc(56px + env(safe-area-inset-top)) 0 70px; display: flex; flex-direction: column; justify-content: center; }
   .hero .caps { color: var(--cream-soft); line-height: 1.9; }
-  .hero h1 { font-size: clamp(64px, 19vw, 104px); margin: 18px 0 30px; text-shadow: 0 2px 18px rgba(0,0,0,.25); }
-  .hero h1 .amp { font-size: .55em; margin: 0 .08em; color: var(--blush); }
+  .hero h1 { font-size: clamp(38px, 12vw, 64px); line-height: 1.1; margin: 22px 0 34px; white-space: nowrap; }
+  .hero h1 .amp { font-family: var(--serif); font-style: italic; font-size: .8em; margin: 0 .18em; color: var(--gold-2); }
   .strip-wrap { position: relative; width: min(74%, 300px); margin: 0 auto; }
   .slot {
     position: relative; z-index: 2; height: 18px; margin: 0 -14%; border-radius: 10px;
     background: linear-gradient(180deg, var(--gold-1) 0%, var(--gold-2) 45%, var(--gold-3) 100%);
-    box-shadow: 0 4px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.6);
+    box-shadow: 0 4px 10px rgba(110,70,55,.3), inset 0 1px 0 rgba(255,255,255,.6);
   }
   .slot::after { content: ""; position: absolute; left: 7%; right: 7%; top: 7px; height: 3px; border-radius: 4px; background: #3a1a10; box-shadow: inset 0 1px 2px rgba(0,0,0,.8); }
   .strip-mask { position: relative; z-index: 3; overflow: hidden; margin-top: -9px; padding: 0 12px 26px; }
@@ -137,12 +140,12 @@
     background: linear-gradient(rgba(30,8,4,.55), rgba(30,8,4,0));
   }
   .strip {
-    background: #fbf8f3; padding: 10px 10px 0; box-shadow: 0 14px 30px -8px rgba(0,0,0,.5);
+    background: #fdfaf7; padding: 10px 10px 0; box-shadow: 0 14px 30px -10px rgba(110,70,60,.35);
     transform: translateY(-102%); transform-origin: 50% 0;
     transition: transform 2.6s cubic-bezier(.25,.75,.2,1) .2s;
   }
   .strip.out { transform: translateY(0) rotate(1.6deg); }
-  .strip img { width: 100%; aspect-ratio: 4/3.4; object-fit: cover; margin-bottom: 8px; filter: saturate(.92) contrast(1.02); }
+  .strip img { width: 100%; aspect-ratio: 4/3.2; object-fit: cover; margin-bottom: 8px; filter: saturate(.92) contrast(1.02); }
   .strip .date { font-family: var(--hand); color: #5a4a44; font-size: 22px; padding: 2px 0 10px; text-align: center; }
   .scroll-cue { margin-top: 36px; color: var(--cream-faint); }
   .scroll-cue span { display: block; width: 1px; height: 40px; margin: 10px auto 0; background: linear-gradient(var(--cream-faint), transparent); animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
@@ -163,7 +166,7 @@
   .t-line { width: 1px; height: 64px; margin: 26px auto; background: linear-gradient(transparent, var(--blush), transparent); }
 
   /* countdown */
-  .countdown-title { font-size: 66px; margin: 0; }
+  .countdown-title { font-size: 34px; margin: 0; }
   .count { display: flex; justify-content: center; align-items: flex-start; gap: 6px; margin-top: 30px; }
   .count div { min-width: 64px; }
   .count b { display: block; font-weight: 400; font-size: clamp(38px, 11vw, 50px); line-height: 1; font-variant-numeric: tabular-nums lining-nums; }
@@ -171,41 +174,44 @@
   .count i { font-style: normal; font-size: 34px; line-height: 1.1; opacity: .5; }
 
   /* venue */
-  .venue-name { font-size: clamp(46px, 14vw, 68px); letter-spacing: .26em; font-weight: 400; margin: 10px 0 0; padding-left: .26em; line-height: 1.1; }
-  .venue-city { font-family: var(--script); font-size: 40px; margin: 4px 0 26px; color: var(--blush); }
+  .venue-name { font-family: var(--script); font-size: clamp(40px, 12vw, 58px); letter-spacing: .22em; font-weight: 400; margin: 10px 0 0; padding-left: .26em; line-height: 1.1; }
+  .venue-city { font-style: italic; font-size: 26px; margin: 6px 0 26px; color: var(--blush); }
   .pill {
     display: inline-block; border: 1px solid var(--cream-faint); border-radius: 999px; padding: 11px 26px;
     color: var(--cream); text-decoration: none; font-size: 12px; letter-spacing: .26em; text-transform: uppercase; font-weight: 500;
     transition: background .3s, color .3s, border-color .3s; background: none; cursor: pointer;
   }
   .pill:hover { background: var(--cream); color: var(--wine); border-color: var(--cream); }
-  .pill.solid { background: var(--blush); border-color: var(--blush); color: var(--wine-deep); }
+  .pill.solid { background: var(--blush); border-color: var(--blush); color: #fff; }
   .pill.solid:hover { background: var(--cream); border-color: var(--cream); }
 
   /* polaroids */
-  .polas { position: relative; height: 420px; max-width: 420px; margin: 0 auto; }
-  .pola { position: absolute; width: 56%; background: #fbf8f3; padding: 9px 9px 34px; box-shadow: 0 18px 30px -12px rgba(0,0,0,.55); }
+  .polas { position: relative; height: 640px; max-width: 420px; margin: 0 auto; }
+  @media (max-width: 420px) { .polas { height: 530px; } }
+  .pola { position: absolute; width: 56%; background: #fdfaf7; padding: 9px 9px 34px; box-shadow: 0 18px 30px -14px rgba(110,70,60,.4); }
   .pola img { width: 100%; aspect-ratio: 1; object-fit: cover; }
   .pola figcaption { position: absolute; left: 0; right: 0; bottom: 6px; font-family: var(--hand); font-size: 19px; color: #5a4a44; }
   .pola:nth-child(1) { left: 0; top: 30px; transform: rotate(-7deg); }
   .pola:nth-child(2) { right: 0; top: 0; transform: rotate(5deg); }
-  .pola:nth-child(3) { left: 22%; top: 170px; transform: rotate(-1.5deg); }
+  .pola:nth-child(3) { left: 22%; top: 30%; transform: rotate(-1.5deg); }
+  .pola:nth-child(4) { left: 1%; top: 57%; transform: rotate(4deg); }
+  .pola:nth-child(5) { right: 0; top: 63%; transform: rotate(-5deg); }
   .pola.reveal { opacity: 0; translate: 0 30px; transition: opacity 1s ease, translate 1.2s cubic-bezier(.2,.7,.2,1); }
   .pola.reveal.in { opacity: 1; translate: 0 0; }
 
   /* info cards */
-  .info .script { font-size: 58px; margin: 6px 0 14px; color: var(--cream); }
+  .info .script { font-size: 32px; margin: 10px 0 16px; color: var(--cream); }
   .info p { margin: 0 auto 6px; color: var(--cream-soft); max-width: 400px; }
   .hotel { font-size: 27px; margin: 8px 0 2px; }
   .hotel-city { font-style: italic; color: var(--cream-soft); margin-bottom: 14px; }
 
   /* =================== RSVP =================== */
-  .rsvp .script { font-size: 60px; margin: 8px 0 8px; }
+  .rsvp .script { font-size: 32px; margin: 12px 0 10px; }
   .rsvp .deadline { color: var(--cream-soft); font-style: italic; margin: 0 0 30px; }
   .rsvp-card {
-    text-align: left; border: 1px solid rgba(231,183,178,.35); border-radius: 4px; padding: 30px 24px 26px;
-    background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
-    box-shadow: 0 30px 60px -40px rgba(0,0,0,.6);
+    text-align: left; border: 1px solid rgba(134,149,119,.35); border-radius: 4px; padding: 30px 24px 26px;
+    background: linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,.28));
+    box-shadow: 0 30px 60px -40px rgba(110,70,60,.4);
   }
   @media (max-width: 380px) { .rsvp-card { padding: 24px 16px 22px; } }
   .dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 26px; }
@@ -225,7 +231,7 @@
   .line::placeholder { color: var(--cream-faint); font-style: italic; }
   .line:focus { border-bottom-color: var(--blush); }
   textarea.line { resize: vertical; min-height: 96px; font-size: 20px; line-height: 1.45; }
-  .invalid { border-bottom-color: #ff9d8f !important; }
+  .invalid { border-bottom-color: #c0574a !important; }
   .q { text-align: center; font-style: italic; color: var(--cream-soft); margin: 0 0 12px; }
   .choices { display: grid; gap: 10px; margin-bottom: 22px; }
   .choice {
@@ -243,9 +249,9 @@
   .choice[aria-pressed="true"] .ring::after { transform: scale(1); }
   .choice:focus-visible { outline: 1px dashed var(--blush); outline-offset: 3px; }
   .guest { padding: 4px 0 18px; }
-  .guest + .guest { border-top: 1px solid rgba(246,236,226,.14); padding-top: 18px; }
+  .guest + .guest { border-top: 1px solid rgba(90,71,65,.14); padding-top: 18px; }
   .guest-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-  .guest-head .who { font-family: var(--script); font-size: 36px; line-height: 1.1; }
+  .guest-head .who { font-family: var(--script); font-size: 20px; letter-spacing: .08em; line-height: 1.3; }
   .guest-head .caps { font-size: 11px; color: var(--cream-soft); }
   .guest .line { margin-bottom: 12px; font-size: 20px; }
   .meals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -256,22 +262,37 @@
   .link { background: none; border: 0; padding: 0; cursor: pointer; color: var(--cream-soft); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
   .link:hover { color: var(--cream); }
   .add { display: block; margin: 4px auto 26px; }
-  .summary { text-align: center; border-bottom: 1px solid rgba(246,236,226,.14); padding-bottom: 20px; margin-bottom: 24px; }
-  .summary .script { font-size: 40px; margin: 0 0 8px; }
+  .summary { text-align: center; border-bottom: 1px solid rgba(90,71,65,.14); padding-bottom: 20px; margin-bottom: 24px; }
+  .summary .script { font-size: 22px; margin: 0 0 10px; }
   .summary ul { list-style: none; margin: 0; padding: 0; }
   .summary p { margin: 8px 0 0; color: var(--cream-soft); font-style: italic; }
-  .error { color: #ffb2a6; font-size: 15px; font-style: italic; text-align: center; margin: -8px 0 16px; }
+  .error { color: #b0483d; font-size: 15px; font-style: italic; text-align: center; margin: -8px 0 16px; }
   .error:empty { display: none; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
   .actions > :only-child { margin: 0 auto; }
   .done { text-align: center; padding: 10px 0; }
-  .done .script { font-size: 64px; margin: 0 0 12px; }
+  .done .script { font-size: 34px; margin: 0 0 14px; }
   .done p { color: var(--cream-soft); font-style: italic; margin: 0 0 20px; }
-  .demo-note { text-align: center; font-size: 13px; font-style: italic; color: #ffb2a6; margin: 18px 0 0; }
+  .demo-note { text-align: center; font-size: 13px; font-style: italic; color: #b0483d; margin: 18px 0 0; }
 
   .closing { padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
-  .closing .sig { font-size: 64px; margin: 6px 0 0; }
+  .closing .sig { font-size: 30px; margin: 12px 0 0; }
+
+  /* sans for running text, meta, buttons and form; serif only for a few elegant accents */
+  .stage-foot .hint, .pill, .link, .count span { font-family: var(--sans); font-weight: 400; }
+  .pill { font-size: 11px; letter-spacing: .24em; }
+  .lede { font-style: normal; font-size: 17px; line-height: 1.8; }
+  .lede strong { font-weight: 500; letter-spacing: .01em; }
+  .weekday, .t-item p, .hotel-city, .rsvp .deadline, .q, .summary p, .done p, .choice small, .field .opt, .line::placeholder, .error, .demo-note { font-style: normal; }
+  .t-item p, .info p, .rsvp .deadline, .done p, .summary p { font-size: 15px; }
+  .bigdate, .t-item .time, .count b, .count i, .venue-city, .hotel { font-family: var(--serif); }
+  .venue-city { font-style: italic; }
+  .line { font-weight: 300; font-size: 18px !important; }
+  .choice strong { font-weight: 400; font-size: 16px; }
+  .meals .choice strong { font-size: 14px; }
+  .choice small { font-size: 13px; }
+  .field > .caps, .guest-head .caps { font-size: 10px; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
@@ -283,10 +304,10 @@
 
 <!-- =================== ENVELOPE =================== -->
 <div class="stage" id="env" role="button" tabindex="0" aria-label="Einladung öffnen">
-  <div class="stage-fallback" aria-hidden="true"><span class="script"><span class="ch" style="--d:5">A</span><span class="ch" style="--d:4">n</span><span class="ch" style="--d:3">n</span><span class="ch" style="--d:2">a</span><span class="ch" style="--d:1"> </span><span class="ch" style="--d:0">&amp;</span><span class="ch" style="--d:1"> </span><span class="ch" style="--d:2">M</span><span class="ch" style="--d:3">a</span><span class="ch" style="--d:4">x</span><span class="ch" style="--d:5">i</span></span></div>
+  <div class="stage-fallback" aria-hidden="true"><span class="script"><span class="ch" style="--d:5">A</span><span class="ch" style="--d:4">n</span><span class="ch" style="--d:3">n</span><span class="ch" style="--d:2">a</span><span class="ch" style="--d:1"> </span><span class="ch amp" style="--d:0">&amp;</span><span class="ch" style="--d:1"> </span><span class="ch" style="--d:2">M</span><span class="ch" style="--d:3">a</span><span class="ch" style="--d:4">x</span><span class="ch" style="--d:5">i</span></span></div>
   <canvas id="envGL" aria-hidden="true"></canvas>
   <div class="veil"></div>
-  <div class="stage-foot"><div class="hint">Zum Öffnen tippen</div></div>
+  <div class="stage-foot"><div class="hint">Zum Öffnen das Siegel antippen</div></div>
 </div>
 
 <!-- =================== CONTENT =================== -->
@@ -301,7 +322,8 @@
         <div class="strip-mask">
           <figure class="strip" id="strip" style="margin:0">
             <img src="media/kiss.jpg" alt="Anna und Maxi">
-            <img src="media/walk.jpg" alt="Anna und Maxi Hand in Hand auf einer Wiese">
+            <img src="media/walk.jpg" alt="Anna und Maxi Hand in Hand auf einer Wiese" style="object-position:50% 92%">
+            <img src="media/dog.jpg" alt="Ein kleiner Spitz zwischen den Händen von Anna und Maxi" style="object-position:50% 45%">
             <figcaption class="date" id="stripDate"></figcaption>
           </figure>
         </div>
@@ -339,7 +361,7 @@
   <section>
     <div class="col">
       <h2 class="script countdown-title reveal">Countdown</h2>
-      <p class="reveal d1" style="font-style:italic;color:var(--cream-soft);margin:6px 0 0">bis zu unserem besonderen Tag</p>
+      <p class="reveal d1" style="color:var(--cream-soft);margin:10px 0 0;font-size:15px">bis zu unserem besonderen Tag</p>
       <div class="divider reveal d1"></div>
       <div class="count reveal d2" id="count" aria-live="off"></div>
     </div>
@@ -358,8 +380,10 @@
     <div class="col">
       <div class="polas">
         <figure class="pola reveal" style="margin:0"><img src="media/ring.jpg" alt="Anna und Maxi Hand in Hand, mit Verlobungsring" loading="lazy"><figcaption></figcaption></figure>
-        <figure class="pola reveal d1" style="margin:0"><img src="media/dog.jpg" alt="Ein kleiner Spitz zwischen den Händen von Anna und Maxi" loading="lazy"><figcaption></figcaption></figure>
-        <figure class="pola reveal d2" style="margin:0"><img src="media/hands.jpg" alt="Annas und Maxis Hände vor einer Sommerwiese" loading="lazy"><figcaption id="polaCap"></figcaption></figure>
+        <figure class="pola reveal d1" style="margin:0"><img src="media/hands.jpg" alt="Annas und Maxis Hände vor einer Sommerwiese" loading="lazy"><figcaption></figcaption></figure>
+        <figure class="pola reveal d2" style="margin:0"><img src="media/hug.jpg" alt="Anna umarmt Maxi, ihr Verlobungsring im Blick" loading="lazy" style="object-position:50% 62%"><figcaption></figcaption></figure>
+        <figure class="pola reveal" style="margin:0"><img src="media/shoulder.jpg" alt="Anna und Maxi Kopf an Kopf am Wasser" loading="lazy" style="object-position:38% 50%"><figcaption></figcaption></figure>
+        <figure class="pola reveal d1" style="margin:0"><img src="media/together.jpg" alt="Anna und Maxi Hand in Hand zwischen Sommerblumen" loading="lazy" style="object-position:55% 60%"><figcaption id="polaCap"></figcaption></figure>
       </div>
     </div>
   </section>
@@ -742,7 +766,7 @@ async function init() {
   };
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   await Promise.race([Promise.all([
-    document.fonts.load('120px "Pinyon Script"'), document.fonts.load('40px "Cormorant Garamond"')]), sleep(2500)]);
+    document.fonts.load('300 120px "Source Serif 4"')]), sleep(2500)]);
 
   // paper grain (bump)
   const [gC, gX] = mkCanvas(256, 256);
@@ -753,7 +777,7 @@ async function init() {
 
   const paperNoise = (ctx, w, h, a = .05) => {
     for (let i = 0; i < w * h / 90; i++) {
-      ctx.fillStyle = Math.random() < .5 ? `rgba(110,85,60,${a * Math.random()})` : `rgba(255,255,255,${a * 1.4 * Math.random()})`;
+      ctx.fillStyle = Math.random() < .5 ? `rgba(130,85,78,${a * Math.random()})` : `rgba(255,255,255,${a * 1.4 * Math.random()})`;
       ctx.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2);
     }
   };
@@ -781,8 +805,8 @@ async function init() {
   };
   const linerPattern = (ctx, w, h, step = 34) => {
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = "#521722"; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = "rgba(231,183,178,.16)"; ctx.lineWidth = 1.4;
+    ctx.fillStyle = "#a9b49c"; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.lineWidth = 1.4;
     for (let y = -step; y < h + step; y += step) for (let x = -step; x < w + step; x += step) {
       ctx.beginPath(); ctx.moveTo(x, y - step / 2); ctx.lineTo(x + step / 2, y); ctx.lineTo(x, y + step / 2); ctx.lineTo(x - step / 2, y); ctx.closePath(); ctx.stroke();
     }
@@ -812,7 +836,7 @@ async function init() {
 
   /* back panel (inside = liner) */
   { const [c, x] = mkCanvas(PX, Math.round(PX * H));
-    x.fillStyle = "#efe6da"; x.fillRect(0, 0, c.width, c.height);
+    x.fillStyle = "#f2e0da"; x.fillRect(0, 0, c.width, c.height);
     const m = 28; x.save(); x.beginPath(); x.rect(m, m, c.width - 2 * m, c.height - 2 * m); x.clip(); linerPattern(x, c.width, c.height); x.restore();
     const g = new THREE.PlaneGeometry(W, H);
     const back = new THREE.Mesh(g, paperMat(tex(c), { roughness: .95 }));
@@ -823,26 +847,26 @@ async function init() {
   { const cw = .9, ch = 1.3;
     const [c, x] = mkCanvas(PX, Math.round(PX * ch / cw));
     const g = x.createRadialGradient(c.width / 2, c.height * .3, 50, c.width / 2, c.height * .4, c.height * .8);
-    g.addColorStop(0, "#66222f"); g.addColorStop(1, "#45121d"); x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);
+    g.addColorStop(0, "#fff6f3"); g.addColorStop(1, "#f9e8e3"); x.fillStyle = g; x.fillRect(0, 0, c.width, c.height);
     paperNoise(x, c.width, c.height, .04);
-    x.strokeStyle = "rgba(231,183,178,.45)"; x.lineWidth = 2; x.strokeRect(48, 48, c.width - 96, c.height - 96);
+    x.strokeStyle = "rgba(134,149,119,.55)"; x.lineWidth = 2; x.strokeRect(48, 48, c.width - 96, c.height - 96);
     // front stays blank: after the flip the page content itself appears on it (no double text)
     const fib = fiberPaper(c.width, c.height);
     const fibTex = tex(fib, false);
-    const withFibres = ctx => { ctx.save(); ctx.globalCompositeOperation = "overlay"; ctx.globalAlpha = .8; ctx.drawImage(fib, 0, 0); ctx.restore(); };
+    const withFibres = ctx => { ctx.save(); ctx.globalCompositeOperation = "overlay"; ctx.globalAlpha = .45; ctx.drawImage(fib, 0, 0); ctx.restore(); };
     withFibres(x);
     const cardMat = map => new THREE.MeshStandardMaterial({ map, bumpMap: fibTex, bumpScale: 5, roughness: .86 });
     const front = new THREE.Mesh(new THREE.PlaneGeometry(cw, ch), cardMat(tex(c)));
     front.rotation.y = Math.PI; front.position.z = -.0006;   // faces into the envelope until flipped
-    // back of the card: plain wine, border, small monogram
+    // back of the card: blush paper, border, small monogram
     const [bc, bx] = mkCanvas(c.width, c.height);
     const bg = bx.createRadialGradient(bc.width / 2, bc.height * .4, 50, bc.width / 2, bc.height * .5, bc.height * .8);
-    bg.addColorStop(0, "#5e1e2a"); bg.addColorStop(1, "#43111c"); bx.fillStyle = bg; bx.fillRect(0, 0, bc.width, bc.height);
+    bg.addColorStop(0, "#fff7f4"); bg.addColorStop(1, "#f8e6e0"); bx.fillStyle = bg; bx.fillRect(0, 0, bc.width, bc.height);
     paperNoise(bx, bc.width, bc.height, .04);
-    bx.strokeStyle = "rgba(231,183,178,.3)"; bx.lineWidth = 2; bx.strokeRect(48, 48, bc.width - 96, bc.height - 96);
-    bx.textAlign = "center"; bx.textBaseline = "middle"; bx.fillStyle = "rgba(231,183,178,.75)";
-    bx.font = '120px "Pinyon Script", cursive'; bx.fillText(`${INFO.p1[0]}&${INFO.p2[0]}`, bc.width / 2, bc.height / 2);
-    bx.strokeStyle = "rgba(231,183,178,.4)"; bx.beginPath(); bx.arc(bc.width / 2, bc.height / 2, 120, 0, 7); bx.stroke();
+    bx.strokeStyle = "rgba(134,149,119,.5)"; bx.lineWidth = 2; bx.strokeRect(48, 48, bc.width - 96, bc.height - 96);
+    bx.textAlign = "center"; bx.textBaseline = "middle"; bx.fillStyle = "rgba(120,135,104,.9)";
+    bx.font = '300 80px "Source Serif 4", serif'; bx.fillText(`${INFO.p1[0]}&${INFO.p2[0]}`, bc.width / 2, bc.height / 2);
+    bx.strokeStyle = "rgba(176,140,90,.6)"; bx.beginPath(); bx.arc(bc.width / 2, bc.height / 2, 120, 0, 7); bx.stroke();
     withFibres(bx);
     const back = new THREE.Mesh(new THREE.PlaneGeometry(cw, ch), cardMat(tex(bc)));
     back.position.z = .0006;
@@ -852,15 +876,15 @@ async function init() {
   /* pocket (front: side + bottom flaps, baked fold shading) */
   { const [c, x] = mkCanvas(PX, Math.round(PX * H));
     x.setTransform(PX, 0, 0, -PX, PX / 2, HH * PX); // envelope coords
-    x.fillStyle = "#ece2d5"; x.fillRect(-.5, -HH, 1, H);
+    x.fillStyle = "#f0ddd7"; x.fillRect(-.5, -HH, 1, H);
     // side flaps
-    let g = x.createLinearGradient(-.5, 0, 0, 0); g.addColorStop(0, "#f1e9de"); g.addColorStop(1, "#e7dccd");
+    let g = x.createLinearGradient(-.5, 0, 0, 0); g.addColorStop(0, "#f5e5e0"); g.addColorStop(1, "#ebd6cf");
     x.fillStyle = g; x.beginPath(); x.moveTo(-.5, HH); x.lineTo(-.02, .06); x.lineTo(-.5, -HH); x.fill();
-    g = x.createLinearGradient(.5, 0, 0, 0); g.addColorStop(0, "#e2d6c6"); g.addColorStop(1, "#e9dfd1");
+    g = x.createLinearGradient(.5, 0, 0, 0); g.addColorStop(0, "#e7d1ca"); g.addColorStop(1, "#eedbd5");
     x.fillStyle = g; x.beginPath(); x.moveTo(.5, HH); x.lineTo(.02, .06); x.lineTo(.5, -HH); x.fill();
     // bottom flap with soft shadow on top edge
-    x.save(); x.shadowColor = "rgba(80,55,30,.28)"; x.shadowBlur = 18; x.shadowOffsetY = -5;
-    g = x.createLinearGradient(0, -HH, 0, .05); g.addColorStop(0, "#f4ede4"); g.addColorStop(1, "#ebe1d4");
+    x.save(); x.shadowColor = "rgba(120,65,58,.22)"; x.shadowBlur = 18; x.shadowOffsetY = -5;
+    g = x.createLinearGradient(0, -HH, 0, .05); g.addColorStop(0, "#f7e9e4"); g.addColorStop(1, "#efdcd6");
     x.fillStyle = g; x.beginPath(); x.moveTo(-.5, -HH);
     x.bezierCurveTo(-.33, -.36, -.15, -.07, -.06, .0); x.quadraticCurveTo(0, .045, .06, .0);
     x.bezierCurveTo(.15, -.07, .33, -.36, .5, -HH); x.closePath(); x.fill(); x.restore();
@@ -874,7 +898,7 @@ async function init() {
   const flapShadow = (() => {
     const [c, x] = mkCanvas(512, 400);
     x.setTransform(400, 0, 0, -400, 256, 40);
-    x.shadowColor = "rgba(60,38,20,.7)"; x.shadowBlur = 16; x.shadowOffsetY = 4000; // draw shape off-canvas, keep only its blurred shadow
+    x.shadowColor = "rgba(100,50,45,.55)"; x.shadowBlur = 16; x.shadowOffsetY = 4000; // draw shape off-canvas, keep only its blurred shadow
     x.beginPath(); x.save(); x.translate(0, 10); flapPath(x); x.restore(); x.fillStyle = "#000"; x.fill();
     const m = new THREE.Mesh(new THREE.PlaneGeometry(512 / 400, 400 / 400), new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthWrite: false, opacity: .8 }));
     m.position.set(0, HH + 40 / 400 - .5 - .012, .0088); env.add(m); return m;
@@ -889,12 +913,12 @@ async function init() {
     geo.computeVertexNormals();
     const fh = Math.round(PX * (FLAP_D + .04));
     const [fc, fx] = mkCanvas(PX, fh);
-    let g = fx.createLinearGradient(0, 0, PX * .3, fh); g.addColorStop(0, "#f7f1e9"); g.addColorStop(.6, "#efe6da"); g.addColorStop(1, "#e7dbcc");
+    let g = fx.createLinearGradient(0, 0, PX * .3, fh); g.addColorStop(0, "#f9ede9"); g.addColorStop(.6, "#f2e1db"); g.addColorStop(1, "#ead5ce");
     fx.fillStyle = g; fx.fillRect(0, 0, PX, fh); paperNoise(fx, PX, fh);
     fx.setTransform(PX, 0, 0, -PX, PX / 2, 0); fx.strokeStyle = "rgba(255,255,255,.7)"; fx.lineWidth = 2 / PX;
     fx.beginPath(); flapPath(fx, .997); fx.stroke();
     const [bc, bx] = mkCanvas(PX, fh);
-    bx.fillStyle = "#efe6da"; bx.fillRect(0, 0, PX, fh);
+    bx.fillStyle = "#f2e0da"; bx.fillRect(0, 0, PX, fh);
     bx.setTransform(PX, 0, 0, -PX, PX / 2, 0);
     bx.save(); bx.beginPath(); bx.translate(0, -.022); flapPath(bx, .945); bx.clip(); linerPattern(bx, PX, fh); bx.restore();
     bx.save(); bx.translate(0, -.05); bx.beginPath(); flapPath(bx, .86); bx.strokeStyle = "rgba(199,154,91,.6)"; bx.lineWidth = 1.5 / PX; bx.stroke(); bx.restore();
@@ -921,9 +945,9 @@ async function init() {
     };
     // impression: colour + bump
     const S = 512, [cc, cx] = mkCanvas(S, S), [bc, bx] = mkCanvas(S, S), c0 = S / 2, ir = S * .31;
-    let g = cx.createRadialGradient(c0 * .8, c0 * .7, 10, c0, c0, c0); g.addColorStop(0, "#8a1d27"); g.addColorStop(1, "#5c0f19");
+    let g = cx.createRadialGradient(c0 * .8, c0 * .7, 10, c0, c0, c0); g.addColorStop(0, "#c3ccb6"); g.addColorStop(1, "#97a389");
     cx.fillStyle = g; cx.fillRect(0, 0, S, S);
-    cx.fillStyle = "rgba(60,5,12,.22)"; cx.beginPath(); cx.arc(c0, c0, ir, 0, 7); cx.fill();
+    cx.fillStyle = "rgba(70,85,58,.12)"; cx.beginPath(); cx.arc(c0, c0, ir, 0, 7); cx.fill();
     g = bx.createRadialGradient(c0, c0, 0, c0, c0, c0); g.addColorStop(0, "#9a9a9a"); g.addColorStop(.75, "#8a8a8a"); g.addColorStop(1, "#5a5a5a");
     bx.fillStyle = g; bx.fillRect(0, 0, S, S);
     bx.shadowColor = "#000"; bx.shadowBlur = 6;
@@ -932,22 +956,22 @@ async function init() {
     bx.strokeStyle = "#c8c8c8"; bx.lineWidth = 9; bx.beginPath(); bx.arc(c0, c0, ir, 0, 7); bx.stroke(); // raised rim
     bx.setLineDash([3, 9]); bx.lineWidth = 3; bx.strokeStyle = "#8a8a8a"; bx.beginPath(); bx.arc(c0, c0, ir * .86, 0, 7); bx.stroke(); bx.setLineDash([]);
     const ini = `${INFO.p1[0]}&${INFO.p2[0]}`;
-    bx.font = `${Math.round(ir * .82)}px "Pinyon Script", cursive`; bx.textAlign = "center"; bx.textBaseline = "middle";
+    bx.font = `${Math.round(ir * .5)}px "Source Serif 4", serif`; bx.textAlign = "center"; bx.textBaseline = "middle";
     bx.shadowBlur = 4; bx.fillStyle = "#d8d8d8"; bx.fillText(ini, c0, c0 + ir * .08);  // raised letters
-    cx.font = bx.font; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillStyle = "rgba(255,170,170,.10)"; cx.fillText(ini, c0 - 1, c0 + ir * .08 - 1);
+    cx.font = bx.font; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillStyle = "rgba(255,255,255,.14)"; cx.fillText(ini, c0 - 1, c0 + ir * .08 - 1);
     const cmap = tex(cc), bmap = tex(bc, false);
     for (const t of [cmap, bmap]) { t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.repeat.set(1 / (2 * SEAL_R), 1 / (2 * SEAL_R)); t.offset.set(.5, .5); }
     const waxMat = () => new THREE.MeshPhysicalMaterial({ map: cmap, bumpMap: bmap, bumpScale: 5, roughness: .5, clearcoat: .35, clearcoatRoughness: .35, transparent: true });
     const top = new THREE.Mesh(new THREE.ExtrudeGeometry(blob(SEAL_R - .016, 24, .1), { depth: .006, bevelEnabled: true, bevelThickness: .016, bevelSize: .016, bevelSegments: 8, curveSegments: 10 }), waxMat());
     top.position.z = .014; // base slightly sunk into the wax pool
     const pool = new THREE.Mesh(new THREE.ExtrudeGeometry(blob(SEAL_R * 1.13, 34, .2), { depth: .001, bevelEnabled: true, bevelThickness: .0035, bevelSize: .01, bevelSegments: 4, curveSegments: 8 }),
-      new THREE.MeshPhysicalMaterial({ color: "#6e1420", roughness: .55, clearcoat: .3, transparent: true }));
+      new THREE.MeshPhysicalMaterial({ color: "#a1ad93", roughness: .55, clearcoat: .3, transparent: true }));
     pool.position.z = -.003; // wax pool reaches down onto the pocket
     for (const m of [top, pool]) { m.castShadow = true; m.receiveShadow = true; m.renderOrder = 2; seal.add(m); sealMats.push(m.material); }
     // contact shadow where the wax meets the paper (sits it into the envelope instead of on top)
     const [ac, ax] = mkCanvas(256, 256);
     const ag = ax.createRadialGradient(128, 128, 0, 128, 128, 128);
-    ag.addColorStop(0, "rgba(55,20,14,.55)"); ag.addColorStop(.62, "rgba(55,20,14,.5)"); ag.addColorStop(.78, "rgba(55,20,14,.18)"); ag.addColorStop(1, "rgba(55,20,14,0)");
+    ag.addColorStop(0, "rgba(80,60,52,.45)"); ag.addColorStop(.62, "rgba(80,60,52,.4)"); ag.addColorStop(.78, "rgba(80,60,52,.14)"); ag.addColorStop(1, "rgba(80,60,52,0)");
     ax.fillStyle = ag; ax.fillRect(0, 0, 256, 256);
     sealAO = new THREE.Mesh(new THREE.PlaneGeometry(SEAL_R * 3, SEAL_R * 3), new THREE.MeshBasicMaterial({ map: tex(ac), transparent: true, depthTest: false, depthWrite: false }));
     sealAO.position.set(.006, -.008, -.003); sealAO.renderOrder = 1; seal.add(sealAO);
@@ -955,13 +979,13 @@ async function init() {
 
   /* table + contact shadow */
   { const [c, x] = mkCanvas(512, 512);
-    x.fillStyle = "#e9dfd2"; x.fillRect(0, 0, 512, 512);
-    for (let i = 0; i < 512; i += 3) { x.fillStyle = `rgba(120,95,70,${.03 + Math.random() * .03})`; x.fillRect(0, i, 512, 1); x.fillRect(i, 0, 1, 512); }
+    x.fillStyle = "#efdcd6"; x.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 512; i += 3) { x.fillStyle = `rgba(140,95,88,${.03 + Math.random() * .03})`; x.fillRect(0, i, 512, 1); x.fillRect(i, 0, 1, 512); }
     paperNoise(x, 512, 512, .06);
     const t = tex(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 6);
     const table = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshStandardMaterial({ map: t, roughness: 1 }));
     table.position.z = -.12; table.receiveShadow = true; scene.add(table); // stays put while the envelope arrives
-    const [sc, sx] = mkCanvas(256, 340); sx.shadowColor = "rgba(50,32,18,.6)"; sx.shadowBlur = 30; sx.shadowOffsetY = 2000;
+    const [sc, sx] = mkCanvas(256, 340); sx.shadowColor = "rgba(110,62,56,.5)"; sx.shadowBlur = 30; sx.shadowOffsetY = 2000;
     sx.fillRect(40, 40 - 2000, 176, 260);
     const cs = new THREE.Mesh(new THREE.PlaneGeometry(1.45, 1.93), new THREE.MeshBasicMaterial({ map: tex(sc), transparent: true, depthWrite: false, opacity: .55 }));
     cs.position.set(.03, -.04, -.019); env.add(cs); }
