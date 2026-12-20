@@ -285,6 +285,22 @@
   .choice small { font-size: 13px; }
   .field > .caps, .guest-head .caps { font-size: 10px; }
 
+  /* music toggle */
+  .sound {
+    position: fixed; right: 18px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 51;
+    width: 46px; height: 46px; border-radius: 50%; border: 0; padding: 0; cursor: pointer;
+    display: grid; place-items: center; background: var(--blush); color: #fff;
+    box-shadow: 0 10px 30px -8px rgba(110,70,60,.35);
+    opacity: 0; transform: scale(.6); pointer-events: none; transition: opacity .5s ease, transform .5s cubic-bezier(.22,1,.36,1), background .3s;
+  }
+  .sound.show { opacity: 1; transform: none; pointer-events: auto; }
+  .sound:hover { background: var(--cream); }
+  .sound svg { width: 20px; height: 20px; }
+  .sound .off { display: none; }
+  .sound.muted .on { display: none; }
+  .sound.muted .off { display: block; }
+  .sound:focus-visible { outline: 1px dashed var(--blush); outline-offset: 3px; }
+
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
     .reveal { opacity: 1; transform: none; translate: none; }
@@ -469,6 +485,11 @@
   </section>
 </main>
 <button type="button" class="pill solid fab" id="fab">Zu- oder absagen</button>
+<audio id="song" src="media/song.mp3" preload="auto" loop></audio>
+<button type="button" class="sound" id="soundBtn" aria-label="Musik ausschalten" aria-pressed="false">
+  <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>
+</button>
 
 <script>
 /* =========================================================
@@ -526,10 +547,36 @@ function finish() {
   setTimeout(() => { env.classList.add("gone"); window.env3d?.dispose(); }, 650);
   setTimeout(() => $("#strip").classList.add("out"), 900);
 }
+/* ---------- Music: starts on the tap that opens the letter (browsers only allow sound after a tap) ---------- */
+const song = $("#song"), soundBtn = $("#soundBtn");
+let muted = false, fadeT;
+function fadeTo(target, ms = 1500) {
+  clearInterval(fadeT); const from = song.volume, t0 = performance.now();
+  fadeT = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); song.volume = from + (target - from) * k; if (k === 1) { clearInterval(fadeT); if (target === 0) song.pause(); } }, 30);
+}
+function startMusic() {
+  if (muted) return;
+  song.volume = 0;
+  const p = song.play(); if (p) p.then(() => fadeTo(.8, 2500)).catch(() => {});
+  soundBtn.classList.add("show");
+}
+function setMuted(m) {
+  muted = m; soundBtn.classList.toggle("muted", m); soundBtn.setAttribute("aria-pressed", String(m));
+  soundBtn.setAttribute("aria-label", m ? "Musik einschalten" : "Musik ausschalten");
+  if (m) fadeTo(0, 400); else { const p = song.play(); if (p) p.then(() => fadeTo(.8, 800)).catch(() => {}); }
+}
+soundBtn.addEventListener("click", () => setMuted(!muted));
+song.addEventListener("error", () => soundBtn.remove());   // no song file: no button
+document.addEventListener("visibilitychange", () => {      // pause while the tab is in the background
+  if (!opened || muted) return;
+  if (document.hidden) song.pause(); else song.play().catch(() => {});
+});
+
 function openEnvelope(instant) {
   if (!instant && !env.classList.contains("ready") && performance.now() < 8000) return; // still preloading
   if (opened) { finish(); return; }          // second tap skips the animation
   opened = true;
+  if (!instant) startMusic();
   if (instant || reduced) { env.classList.add("gone"); finished = true; main.classList.add("show"); observe(); document.body.classList.remove("locked"); $("#strip").classList.add("out"); window.env3d?.dispose(); return; }
   if (!window.env3d) { finish(); return; }   // WebGL unavailable: go straight to the invite
   try { navigator.vibrate?.(12); } catch (e) {}
