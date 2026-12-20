@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5e4de">
-<title>Anna & Maxi · 02.07.2027</title>
-<meta name="description" content="A day to remember, a night to celebrate. Einladung zur Standesamt-Afterparty von Anna & Maxi am 02.07.2027 im LIKKA, Landsberg am Lech.">
+<title>Anna & Maximilian · 02.07.2027</title>
+<meta name="description" content="A day to remember, a night to celebrate. Einladung zur Standesamt-Afterparty von Anna & Maximilian am 02.07.2027 im LIKKA, Landsberg am Lech.">
 <!-- Link preview (WhatsApp, iMessage …). After hosting, make og:image an absolute URL, e.g. https://your-domain/media/kiss.jpg -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Anna & Maxi · 02.07.2027">
+<meta property="og:title" content="Anna & Maximilian · 02.07.2027">
 <meta property="og:description" content="A day to remember, a night to celebrate. Ihr seid herzlich eingeladen.">
 <meta property="og:image" content="https://tizianfendt.github.io/anna-maxi/media/kiss.jpg">
 <meta property="og:url" content="https://tizianfendt.github.io/anna-maxi/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300;1,8..60,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300;1,8..60,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root {
     /* names kept from the old wine theme: --wine = page background, --cream = text, --blush = sage accent */
@@ -65,7 +65,7 @@
     background: radial-gradient(ellipse 120% 90% at 50% 45%, transparent 55%, rgba(120,75,65,.2) 100%);
   }
   .stage-fallback { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #6b5650; transition: opacity .6s; }
-  .stage-fallback .script { font-size: 34px; }
+  .stage-fallback .script { font-size: 30px; }
   /* preloader names: one soft bloom from the middle of the word outward; each letter opens from its own
      centre with feathered edges and long overlaps, so it reads as a single movement */
   .stage-fallback .script { white-space: pre; }
@@ -76,11 +76,11 @@
       -webkit-mask: linear-gradient(90deg, transparent 0, #000 38%, #000 62%, transparent 100%) 50% 50% / 0% 100% no-repeat;
               mask: linear-gradient(90deg, transparent 0, #000 38%, #000 62%, transparent 100%) 50% 50% / 0% 100% no-repeat;
       opacity: 0; filter: blur(2px);
-      animation: chIn 1.5s cubic-bezier(.45,0,.2,1) calc(.3s + var(--d) * 60ms) forwards;
+      animation: chIn 1.5s cubic-bezier(.45,0,.2,1) calc(.3s + var(--d) * 45ms) forwards;
     }
     .stage.pre-out .stage-fallback .ch {
       -webkit-mask-size: 400% 100%; mask-size: 400% 100%; opacity: 1; filter: blur(0);
-      animation: chOut .8s cubic-bezier(.6,0,.6,1) calc((5 - var(--d)) * 40ms) forwards;
+      animation: chOut .8s cubic-bezier(.6,0,.6,1) calc((11 - var(--d)) * 25ms) forwards;
     }
   }
   @keyframes chIn  { to { -webkit-mask-size: 400% 100%; mask-size: 400% 100%; opacity: 1; filter: blur(0); } }
@@ -125,7 +125,7 @@
   /* hero */
   .hero { min-height: 100dvh; padding: calc(56px + env(safe-area-inset-top)) 0 70px; display: flex; flex-direction: column; justify-content: center; }
   .hero .caps { color: var(--cream-soft); line-height: 1.9; }
-  .hero h1 { font-size: clamp(38px, 12vw, 64px); line-height: 1.1; margin: 22px 0 34px; white-space: nowrap; }
+  .hero h1 { font-size: clamp(28px, 9.4vw, 58px); line-height: 1.1; margin: 22px 0 34px; white-space: nowrap; }
   .hero h1 .amp { font-family: var(--serif); font-style: italic; font-size: .8em; margin: 0 .18em; color: var(--gold-2); }
   .strip-wrap { position: relative; width: min(74%, 300px); margin: 0 auto; }
   .slot {
@@ -146,7 +146,7 @@
   }
   .strip.out { transform: translateY(0) rotate(1.6deg); }
   .strip img { width: 100%; aspect-ratio: 4/3.2; object-fit: cover; margin-bottom: 8px; filter: saturate(.92) contrast(1.02); }
-  .strip .date { font-family: var(--hand); color: #5a4a44; font-size: 22px; padding: 2px 0 10px; text-align: center; }
+  .strip .date { font-family: var(--sans); font-weight: 400; color: #6b5650; font-size: 12px; letter-spacing: .32em; padding: 8px 0 16px .32em; text-align: center; }
   .scroll-cue { margin-top: 36px; color: var(--cream-faint); }
   .scroll-cue span { display: block; width: 1px; height: 40px; margin: 10px auto 0; background: linear-gradient(var(--cream-faint), transparent); animation: cue 2.2s ease-in-out infinite; transform-origin: top; }
   @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
@@ -185,19 +185,10 @@
   .pill.solid { background: var(--blush); border-color: var(--blush); color: #fff; }
   .pill.solid:hover { background: var(--cream); border-color: var(--cream); }
 
-  /* polaroids */
-  .polas { position: relative; height: 640px; max-width: 420px; margin: 0 auto; }
-  @media (max-width: 420px) { .polas { height: 530px; } }
-  .pola { position: absolute; width: 56%; background: #fdfaf7; padding: 9px 9px 34px; box-shadow: 0 18px 30px -14px rgba(110,70,60,.4); }
-  .pola img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-  .pola figcaption { position: absolute; left: 0; right: 0; bottom: 6px; font-family: var(--hand); font-size: 19px; color: #5a4a44; }
-  .pola:nth-child(1) { left: 0; top: 30px; transform: rotate(-7deg); }
-  .pola:nth-child(2) { right: 0; top: 0; transform: rotate(5deg); }
-  .pola:nth-child(3) { left: 22%; top: 30%; transform: rotate(-1.5deg); }
-  .pola:nth-child(4) { left: 1%; top: 57%; transform: rotate(4deg); }
-  .pola:nth-child(5) { right: 0; top: 63%; transform: rotate(-5deg); }
-  .pola.reveal { opacity: 0; translate: 0 30px; transition: opacity 1s ease, translate 1.2s cubic-bezier(.2,.7,.2,1); }
-  .pola.reveal.in { opacity: 1; translate: 0 0; }
+  /* photo collage (2 columns, hairline gaps) */
+  .collage-sec { padding-left: 0; padding-right: 0; }
+  .collage { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; max-width: 560px; margin: 0 auto; }
+  .collage img { width: 100%; aspect-ratio: 3/4.3; object-fit: cover; filter: saturate(.94); }
 
   /* info cards */
   .info .script { font-size: 32px; margin: 10px 0 16px; color: var(--cream); }
@@ -296,7 +287,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
-    .reveal, .pola.reveal { opacity: 1; transform: none; translate: none; }
+    .reveal { opacity: 1; transform: none; translate: none; }
   }
 </style>
 </head>
@@ -304,7 +295,7 @@
 
 <!-- =================== ENVELOPE =================== -->
 <div class="stage" id="env" role="button" tabindex="0" aria-label="Einladung öffnen">
-  <div class="stage-fallback" aria-hidden="true"><span class="script"><span class="ch" style="--d:5">A</span><span class="ch" style="--d:4">n</span><span class="ch" style="--d:3">n</span><span class="ch" style="--d:2">a</span><span class="ch" style="--d:1"> </span><span class="ch amp" style="--d:0">&amp;</span><span class="ch" style="--d:1"> </span><span class="ch" style="--d:2">M</span><span class="ch" style="--d:3">a</span><span class="ch" style="--d:4">x</span><span class="ch" style="--d:5">i</span></span></div>
+  <div class="stage-fallback" aria-hidden="true"><span class="script"><span class="ch" style="--d:5">A</span><span class="ch" style="--d:4">n</span><span class="ch" style="--d:3">n</span><span class="ch" style="--d:2">a</span><span class="ch" style="--d:1"> </span><span class="ch amp" style="--d:0">&amp;</span><span class="ch" style="--d:1"> </span><span class="ch" style="--d:2">M</span><span class="ch" style="--d:3">a</span><span class="ch" style="--d:4">x</span><span class="ch" style="--d:5">i</span><span class="ch" style="--d:6">m</span><span class="ch" style="--d:7">i</span><span class="ch" style="--d:8">l</span><span class="ch" style="--d:9">i</span><span class="ch" style="--d:10">a</span><span class="ch" style="--d:11">n</span></span></div>
   <canvas id="envGL" aria-hidden="true"></canvas>
   <div class="veil"></div>
   <div class="stage-foot"><div class="hint">Zum Öffnen das Siegel antippen</div></div>
@@ -347,7 +338,7 @@
       <div class="bigdate reveal d1" id="bigDate"></div>
       <div class="weekday reveal d1" id="weekday"></div>
       <div class="timeline">
-        <div class="t-item reveal"><div class="time" id="tStart"></div><span class="caps">Beginn</span><p>Ankommen, anstoßen, feiern.</p></div>
+        <div class="t-item reveal"><div class="time" id="tStart"></div><span class="caps">Beginn</span><p>Gläser hoch, Musik an, die Feier beginnt.</p></div>
         <div class="t-line reveal"></div>
         <div class="t-item reveal"><div class="time" id="tEnd"></div><span class="caps">Ende</span><p>Bis dahin gehört die Tanzfläche euch.</p></div>
       </div>
@@ -376,15 +367,14 @@
     </div>
   </section>
 
-  <section aria-label="Fotos">
-    <div class="col">
-      <div class="polas">
-        <figure class="pola reveal" style="margin:0"><img src="media/ring.jpg" alt="Anna und Maxi Hand in Hand, mit Verlobungsring" loading="lazy"><figcaption></figcaption></figure>
-        <figure class="pola reveal d1" style="margin:0"><img src="media/hands.jpg" alt="Annas und Maxis Hände vor einer Sommerwiese" loading="lazy"><figcaption></figcaption></figure>
-        <figure class="pola reveal d2" style="margin:0"><img src="media/hug.jpg" alt="Anna umarmt Maxi, ihr Verlobungsring im Blick" loading="lazy" style="object-position:50% 62%"><figcaption></figcaption></figure>
-        <figure class="pola reveal" style="margin:0"><img src="media/shoulder.jpg" alt="Anna und Maxi Kopf an Kopf am Wasser" loading="lazy" style="object-position:38% 50%"><figcaption></figcaption></figure>
-        <figure class="pola reveal d1" style="margin:0"><img src="media/together.jpg" alt="Anna und Maxi Hand in Hand zwischen Sommerblumen" loading="lazy" style="object-position:55% 60%"><figcaption id="polaCap"></figcaption></figure>
-      </div>
+  <section aria-label="Fotos" class="collage-sec">
+    <div class="collage">
+      <img class="reveal" src="media/shoulder.jpg" alt="Anna und Maxi Kopf an Kopf am Wasser" loading="lazy" style="object-position:30% 50%">
+      <img class="reveal d1" src="media/ring.jpg" alt="Annas Hand mit Verlobungsring" loading="lazy" style="object-position:45% 50%">
+      <img class="reveal" src="media/hands.jpg" alt="Annas und Maxis Hände vor einer Sommerwiese" loading="lazy">
+      <img class="reveal d1" src="media/field.jpg" alt="Anna und Maxi umarmen sich auf der Wiese, vorne ihr Spitz" loading="lazy" style="object-position:50% 40%">
+      <img class="reveal" src="media/hug.jpg" alt="Anna umarmt Maxi, ihr Verlobungsring im Blick" loading="lazy" style="object-position:50% 55%">
+      <img class="reveal d1" src="media/together.jpg" alt="Anna und Maxi Hand in Hand zwischen Sommerblumen" loading="lazy" style="object-position:55% 60%">
     </div>
   </section>
 
@@ -486,7 +476,7 @@
    ========================================================= */
 const CONFIG = {
   partner1: "Anna",
-  partner2: "Maxi",
+  partner2: "Maximilian",
   date: "2027-07-02T16:00:00",           // Beginn
   end: "02:00",
   venue: "LIKKA",
@@ -724,7 +714,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 const stage = document.getElementById("env");
 const canvas = document.getElementById("envGL");
-const INFO = window.ENV_INFO || { p1: "Anna", p2: "Maxi", date: "02 · 07 · 2027" };
+const INFO = window.ENV_INFO || { p1: "Anna", p2: "Maximilian", date: "02 · 07 · 2027" };
 
 if (!stage.classList.contains("gone")) init().catch(err => console.warn("3D envelope unavailable:", err));
 
