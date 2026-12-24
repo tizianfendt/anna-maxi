@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5e4de">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Anna & Maximilian · 02.07.2027</title>
 <meta name="description" content="A day to remember, a night to celebrate. Einladung zur Standesamt-Afterparty von Anna & Maximilian am 02.07.2027 im LIKKA, Landsberg am Lech.">
 <!-- Link preview (WhatsApp, iMessage …): needs absolute URLs -->
@@ -486,7 +489,7 @@
   </section>
 </main>
 <button type="button" class="pill solid fab" id="fab">Zu- oder absagen</button>
-<audio id="song" src="media/song.mp3" preload="auto" loop></audio>
+<audio id="song" src="media/song.mp3?v=2" preload="auto" loop></audio>
 <button type="button" class="sound" id="soundBtn" aria-label="Musik ausschalten" aria-pressed="false">
   <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
   <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6"/><path d="m21 9-5 6"/></svg>
@@ -549,6 +552,7 @@ function finish() {
   setTimeout(() => $("#strip").classList.add("out"), 900);
 }
 /* ---------- Music: starts on the tap that opens the letter (browsers only allow sound after a tap) ---------- */
+/* Loudness is baked into song.mp3 (quiet, -18 dB): iPhones ignore audio.volume */
 const song = $("#song"), soundBtn = $("#soundBtn");
 let muted = false, fadeT;
 function fadeTo(target, ms = 1500) {
@@ -558,13 +562,13 @@ function fadeTo(target, ms = 1500) {
 function startMusic() {
   if (muted) return;
   song.volume = 0;
-  const p = song.play(); if (p) p.then(() => fadeTo(.8, 2500)).catch(() => {});
+  const p = song.play(); if (p) p.then(() => fadeTo(1, 2500)).catch(() => {});
   soundBtn.classList.add("show");
 }
 function setMuted(m) {
   muted = m; soundBtn.classList.toggle("muted", m); soundBtn.setAttribute("aria-pressed", String(m));
   soundBtn.setAttribute("aria-label", m ? "Musik einschalten" : "Musik ausschalten");
-  if (m) fadeTo(0, 400); else { const p = song.play(); if (p) p.then(() => fadeTo(.8, 800)).catch(() => {}); }
+  if (m) fadeTo(0, 400); else { const p = song.play(); if (p) p.then(() => fadeTo(1, 800)).catch(() => {}); }
 }
 soundBtn.addEventListener("click", () => setMuted(!muted));
 song.addEventListener("error", () => soundBtn.remove());   // no song file: no button
